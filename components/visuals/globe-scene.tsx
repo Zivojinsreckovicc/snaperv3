@@ -71,7 +71,7 @@ type Arc = {
   speed: number;
 };
 
-export default function GlobeScene() {
+export default function GlobeScene({ onReady }: { onReady: () => void }) {
   const mountRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -86,11 +86,17 @@ export default function GlobeScene() {
     let height = mount.clientHeight || 1;
 
     /* ---- Renderer / scene / camera ---- */
-    const renderer = new THREE.WebGLRenderer({
-      alpha: true,
-      antialias: true,
-      powerPreference: "high-performance",
-    });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        alpha: true,
+        antialias: true,
+        powerPreference: "default",
+      });
+    } catch {
+      // WebGL can be unavailable or disabled. Keep the CSS artwork and page.
+      return;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(width, height);
     renderer.setClearColor(0x000000, 0);
@@ -460,8 +466,9 @@ export default function GlobeScene() {
     /* first paint + fade-in */
     updateArcs(0.0001);
     renderer.render(scene, camera);
-    requestAnimationFrame(() => {
+    const readyFrame = requestAnimationFrame(() => {
       renderer.domElement.style.opacity = "1";
+      onReady();
     });
     if (!reduce) loop();
 
@@ -469,6 +476,7 @@ export default function GlobeScene() {
     return () => {
       disposed = true;
       cancelAnimationFrame(raf);
+      cancelAnimationFrame(readyFrame);
       io.disconnect();
       ro.disconnect();
       themeObserver.disconnect();
@@ -481,7 +489,7 @@ export default function GlobeScene() {
         mount.removeChild(renderer.domElement);
       }
     };
-  }, []);
+  }, [onReady]);
 
   return <div ref={mountRef} className="h-full w-full" aria-hidden="true" />;
 }

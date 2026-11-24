@@ -58,7 +58,6 @@ export function ServiceDetailHero({
 
             <Enter
               y={18}
-              blur={8}
               duration={0.8}
               delay={0.12}
             >

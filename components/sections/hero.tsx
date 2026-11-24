@@ -1,8 +1,4 @@
-"use client";
-
-import { motion } from "motion/react";
-import { useReducedMotion } from "@/components/hooks/use-reduced-motion";
-import { Globe, TrendUp } from "@phosphor-icons/react";
+import { Globe, TrendUp } from "@phosphor-icons/react/ssr";
 import { Container, Eyebrow, GradientText } from "@/components/ui";
 import { CtaLink } from "@/components/ui/cta-link";
 import { HeroGlobeScene, HeroGlobeFallback } from "@/components/visuals/hero-globe";
@@ -24,21 +20,12 @@ function FloatChip({
   value: string;
   delay: number;
 }) {
-  const reduce = useReducedMotion();
   return (
-    <motion.div
-      className={`pointer-events-auto absolute z-10 ${className}`}
-      initial={reduce ? false : { opacity: 0, scale: 0.9 }}
-      animate={
-        reduce ? { opacity: 1 } : { opacity: 1, scale: 1, y: [0, -8, 0] }
-      }
-      transition={{
-        opacity: { duration: 0.6, delay },
-        scale: { duration: 0.6, delay },
-        y: { duration: 6, repeat: Infinity, ease: "easeInOut", delay },
-      }}
-    >
-      <div className="glass flex items-center gap-3 rounded-2xl border border-border/70 px-4 py-3 shadow-glow">
+    <div className={`pointer-events-auto absolute z-10 ${className}`}>
+      <div
+        className="glass flex items-center gap-3 rounded-2xl border border-border/70 px-4 py-3 shadow-glow motion-safe:animate-[hero-chip-float_6s_ease-in-out_infinite]"
+        style={{ animationDelay: `${delay}s` }}
+      >
         <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-accent/20 bg-accent/10 text-accent">
           {icon}
         </span>
@@ -49,7 +36,7 @@ function FloatChip({
           <span className="block text-xs text-muted-foreground">{title}</span>
         </span>
       </div>
-    </motion.div>
+    </div>
   );
 }
 

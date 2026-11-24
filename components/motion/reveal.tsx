@@ -6,15 +6,13 @@ import { revealVariants, useScrollReveal } from "./use-scroll-reveal";
 type RevealProps = {
   /** Seconds of delay, e.g. for staggering a list by index * 0.06. */
   delay?: number;
-  /** Travel distance in px for the fade-up. */
+  /** Travel distance in px for the desktop entrance. */
   y?: number;
 } & HTMLMotionProps<"div">;
 
 /**
- * Scroll-reveal leaf. Fades + lifts content as it enters the viewport, once.
- * Server HTML is always visible: only content still below the fold after
- * hydration is hidden and revealed on scroll (see useScrollReveal), so slow
- * devices never sit on invisible sections while JavaScript loads.
+ * Scroll entrance that lifts content without changing its visibility.
+ * Copy stays readable even if observer callbacks or animation frames stall.
  */
 export function Reveal({ delay = 0, y = 24, children, ...props }: RevealProps) {
   const { ref, initial, animate } = useScrollReveal<HTMLDivElement>(0.25);
@@ -23,8 +21,8 @@ export function Reveal({ delay = 0, y = 24, children, ...props }: RevealProps) {
     <motion.div
       ref={ref}
       variants={revealVariants(
-        { opacity: 0, y, filter: "blur(6px)" },
-        { opacity: 1, y: 0, filter: "blur(0px)" },
+        { y },
+        { y: 0 },
         { duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }
       )}
       initial={initial}

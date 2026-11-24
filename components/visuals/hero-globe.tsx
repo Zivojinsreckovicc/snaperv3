@@ -1,20 +1,79 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useCallback, useEffect, useState } from "react";
 import { useIsDesktop } from "@/components/hooks/use-is-desktop";
 
 /* Heavy WebGL scene is code-split and only ever requested on desktop. */
 const GlobeScene = dynamic(() => import("./globe-scene"), { ssr: false });
 
 /**
- * Desktop-only interactive 3D Earth. Fills its parent, so the parent controls
- * size and how far it bleeds off-screen. Returns nothing on mobile/touch, so
- * three.js is never downloaded there.
+ * Start with server-rendered artwork. Download and initialise WebGL only
+ * after the page has loaded and painted, outside the content's render path.
  */
 export function HeroGlobeScene() {
   const isDesktop = useIsDesktop();
-  if (!isDesktop) return null;
-  return <GlobeScene />;
+  const [enabled, setEnabled] = useState(false);
+  const [ready, setReady] = useState(false);
+  const onReady = useCallback(() => setReady(true), []);
+
+  useEffect(() => {
+    if (!isDesktop) return;
+    const connection = (
+      navigator as Navigator & { connection?: { saveData?: boolean } }
+    ).connection;
+    if (
+      connection?.saveData ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) return;
+
+    let firstFrame = 0;
+    let secondFrame = 0;
+    let idle: number | undefined;
+    let timer: number | undefined;
+    const schedule = () => {
+      // A nested rAF gives the browser a paint before any WebGL setup.
+      firstFrame = requestAnimationFrame(() => {
+        secondFrame = requestAnimationFrame(() => {
+          if (typeof window.requestIdleCallback === "function") {
+            idle = window.requestIdleCallback(() => setEnabled(true), {
+              timeout: 2000,
+            });
+          } else {
+            timer = window.setTimeout(() => setEnabled(true), 0);
+          }
+        });
+      });
+    };
+
+    if (document.readyState === "complete") schedule();
+    else window.addEventListener("load", schedule, { once: true });
+
+    return () => {
+      window.removeEventListener("load", schedule);
+      cancelAnimationFrame(firstFrame);
+      cancelAnimationFrame(secondFrame);
+      if (idle !== undefined) window.cancelIdleCallback(idle);
+      window.clearTimeout(timer);
+    };
+  }, [isDesktop]);
+
+  return (
+    <>
+      {!ready || !isDesktop ? (
+        <div
+          aria-hidden="true"
+          data-hero-globe-fallback
+          className="absolute inset-0 flex items-center justify-center"
+        >
+          <div className="w-full max-w-[44rem]">
+            <HeroGlobeFallback />
+          </div>
+        </div>
+      ) : null}
+      {isDesktop && enabled ? <GlobeScene onReady={onReady} /> : null}
+    </>
+  );
 }
 
 /**

@@ -51,8 +51,8 @@ function MilestoneItem({
     <motion.li
       {...reveal}
       variants={revealVariants(
-        { opacity: 0, y: 24 },
-        { opacity: 1, y: 0 },
+        { y: 24 },
+        { y: 0 },
         { duration: 0.6, ease: EASE }
       )}
       className={className}

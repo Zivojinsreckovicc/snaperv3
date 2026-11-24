@@ -23,8 +23,8 @@ function TierCard({ tier, index }: { tier: PricingTier; index: number }) {
     <motion.div
       {...reveal}
       variants={revealVariants(
-        { opacity: 0, y: 24 },
-        { opacity: 1, y: 0 },
+        { y: 24 },
+        { y: 0 },
         { duration: 0.6, delay: index * 0.08, ease: EASE }
       )}
       className={cn(

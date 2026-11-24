@@ -10,8 +10,6 @@ type EnterOwnProps<T extends ElementType> = {
   duration?: number;
   /** Starting vertical offset in px. */
   y?: number;
-  /** Starting blur in px. */
-  blur?: number;
   /** Starting scale. */
   scale?: number;
 };
@@ -20,21 +18,21 @@ export type EnterProps<T extends ElementType> = EnterOwnProps<T> &
   Omit<ComponentPropsWithoutRef<T>, keyof EnterOwnProps<T>>;
 
 /**
- * Above-the-fold entrance (fade + lift, optional blur/scale) done in CSS.
+ * Above-the-fold entrance (lift + optional scale) done in CSS.
  *
  * Use this instead of a Motion `initial`/`animate` pair for anything visible
  * on first paint. Motion writes `opacity:0` into the server HTML and only
  * reveals the element once React hydrates, which on a slow phone can be many
- * seconds after the page has painted. A CSS animation starts on first paint,
- * needs no JavaScript, and works in Server Components. Reduced-motion
- * visitors get no animation (see globals.css).
+ * seconds after the page has painted. Even CSS opacity/blur entrances can
+ * leave copy unreadable while startup work delays animation frames. Keep
+ * content fully visible throughout; movement needs no JavaScript and works
+ * in Server Components. Reduced-motion visitors get no animation.
  */
 export function Enter<T extends ElementType = "div">({
   as,
   delay = 0,
   duration = 0.7,
   y = 16,
-  blur = 0,
   scale = 1,
   className,
   style,
@@ -45,7 +43,6 @@ export function Enter<T extends ElementType = "div">({
   if (delay) vars["--enter-delay"] = `${delay}s`;
   if (duration !== 0.7) vars["--enter-duration"] = `${duration}s`;
   if (y !== 16) vars["--enter-y"] = `${y}px`;
-  if (blur) vars["--enter-blur"] = `${blur}px`;
   if (scale !== 1) vars["--enter-scale"] = String(scale);
 
   return (

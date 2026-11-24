@@ -10,8 +10,10 @@ import {
 
 const noopSubscribe = () => () => {};
 
-function prefersReducedMotion() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function skipEntranceMotion() {
+  return window.matchMedia(
+    "(prefers-reduced-motion: reduce), (max-width: 1023px), (pointer: coarse)"
+  ).matches;
 }
 
 /**
@@ -27,6 +29,7 @@ function prefersReducedMotion() {
  *   the viewport (the visitor can't see the switch), then reveals them as
  *   they scroll in;
  * - leaves anything already on screen alone;
+ * - keeps phones, touch devices and reduced-motion visitors in their final state;
  * - for elements first mounted on the client (soft navigation), where JS is
  *   already running, behaves like a plain `initial` + `whileInView`.
  *
@@ -45,13 +48,13 @@ export function useScrollReveal<T extends Element = HTMLDivElement>(
   // Both decided once, on the first render.
   const [fromServer] = useState(() => !isClientRender);
   const [startHidden] = useState(
-    () => !fromServer && !prefersReducedMotion()
+    () => !fromServer && !skipEntranceMotion()
   );
   const [hidden, setHidden] = useState(startHidden);
   const inView = useInView(ref, { once: true, amount });
 
   useEffect(() => {
-    if (!fromServer || prefersReducedMotion()) return;
+    if (!fromServer || skipEntranceMotion()) return;
     const el = ref.current;
     if (el && el.getBoundingClientRect().top >= window.innerHeight) {
       // Off-screen, so hiding it now is invisible to the visitor.
