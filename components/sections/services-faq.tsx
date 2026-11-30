@@ -1,7 +1,7 @@
-import { CaretRight } from "@phosphor-icons/react/ssr";
-import { Container, Eyebrow, Heading, Section } from "@/components/ui";
-import { Reveal } from "@/components/motion/reveal";
+import { Container } from "@/components/ui";
+import { PanelLabel, StrokeLast, pad } from "@/components/ui/display-type";
 import { siteConfig } from "@/lib/site";
+import type { ServiceFaq } from "@/lib/services-data";
 
 // Exported so the page can feed the same Q&A into FAQPage JSON-LD.
 export const servicesFaqs = [
@@ -36,41 +36,75 @@ export const servicesFaqs = [
   },
 ];
 
-export function ServicesFaq() {
-  return (
-    <Section id="faq" surface="default" className="border-t border-border">
-      <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-        <Reveal>
-          <Eyebrow>FAQ</Eyebrow>
-          <Heading as={2} size="lg" className="mt-4">
-            Services, answered.
-          </Heading>
-          <p className="mt-4 max-w-sm text-pretty text-base leading-relaxed text-muted-foreground">
-            The questions we hear most when businesses are deciding what they
-            actually need.
-          </p>
-        </Reveal>
+type ServicesFaqProps = {
+  items?: ServiceFaq[];
+  eyebrow?: string;
+  heading?: string;
+  intro?: string;
+};
 
-        <Reveal delay={0.1}>
-          <div className="divide-y divide-border rounded-card border border-border bg-card">
-            {servicesFaqs.map(({ question, answer }) => (
-              <details key={question} className="group px-6 py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium text-foreground [&::-webkit-details-marker]:hidden">
-                  {question}
-                  <CaretRight
-                    weight="bold"
-                    aria-hidden="true"
-                    className="h-4 w-4 shrink-0 text-accent transition-transform duration-300 group-open:rotate-90"
-                  />
-                </summary>
-                <p className="mt-3 text-pretty text-sm leading-relaxed text-muted-foreground">
-                  {answer}
-                </p>
-              </details>
-            ))}
+/**
+ * Editorial FAQ for the services pages: sticky heading on the left, large
+ * numbered questions on the right. Native <details> keeps answers crawlable
+ * and working without JavaScript; open/close animates in CSS where the
+ * browser supports it.
+ */
+export function ServicesFaq({
+  items = servicesFaqs,
+  eyebrow = "FAQ",
+  heading = "Services, answered.",
+  intro = "The questions we hear most when businesses are deciding what they actually need.",
+}: ServicesFaqProps) {
+  return (
+    <section
+      id="faq"
+      aria-labelledby="faq-heading"
+      className="relative w-full bg-background py-24 text-foreground sm:py-32"
+    >
+      <Container className="grid gap-12 lg:grid-cols-12 lg:gap-8">
+        <div className="lg:col-span-5">
+          <div className="lg:sticky lg:top-28">
+            <PanelLabel>{eyebrow}</PanelLabel>
+            <h2
+              id="faq-heading"
+              className="mt-6 text-balance font-display text-[clamp(2.25rem,3.8vw,4rem)] font-semibold uppercase leading-[0.98] tracking-[-0.05em]"
+            >
+              <StrokeLast text={heading} />
+            </h2>
+            <p className="mt-6 max-w-sm text-pretty text-base leading-relaxed text-muted-foreground">
+              {intro}
+            </p>
           </div>
-        </Reveal>
+        </div>
+
+        <div className="border-b border-border-strong lg:col-span-7">
+          {items.map(({ question, answer }, i) => (
+            <details
+              key={question}
+              className="faq-item group border-t border-border-strong"
+            >
+              <summary className="flex cursor-pointer list-none items-start gap-5 py-6 sm:gap-8 sm:py-8 [&::-webkit-details-marker]:hidden">
+                <span className="mt-1.5 w-6 shrink-0 text-xs tabular-nums text-muted-foreground transition-colors duration-300 group-hover:text-accent group-open:text-accent sm:mt-2">
+                  {pad(i + 1)}
+                </span>
+                <span className="flex-1 text-pretty font-display text-lg font-medium leading-snug tracking-[-0.015em] text-foreground transition-transform duration-500 ease-[var(--ease-expo)] group-hover:translate-x-1 sm:text-xl lg:text-2xl">
+                  {question}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="relative mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border-strong transition-all duration-500 ease-[var(--ease-expo)] group-hover:border-accent group-open:rotate-45 group-open:border-accent group-open:bg-accent group-open:text-white"
+                >
+                  <span className="absolute h-px w-3 bg-current" />
+                  <span className="absolute h-3 w-px bg-current" />
+                </span>
+              </summary>
+              <p className="max-w-2xl pb-8 pl-11 pr-12 text-pretty text-base leading-relaxed text-muted-foreground sm:pl-14 sm:text-lg">
+                {answer}
+              </p>
+            </details>
+          ))}
+        </div>
       </Container>
-    </Section>
+    </section>
   );
 }

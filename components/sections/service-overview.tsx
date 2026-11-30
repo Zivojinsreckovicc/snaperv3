@@ -1,68 +1,120 @@
-import { Check } from "@phosphor-icons/react/ssr";
-import { Badge, Container, Heading, Section } from "@/components/ui";
-import { Reveal } from "@/components/motion/reveal";
+import { ScrollLit } from "@/components/motion/scroll-lit";
+import { Spotlight } from "@/components/motion/spotlight";
+import { Container } from "@/components/ui";
+import {
+  GiantNumeral,
+  PanelLabel,
+  StrokeLast,
+  pad,
+} from "@/components/ui/display-type";
 import type { ServiceContent } from "@/lib/services-data";
+import { cn } from "@/lib/utils";
 
+const panel =
+  "relative isolate overflow-hidden rounded-[1.75rem] bg-tone text-tone-fg ring-1 ring-inset ring-tone-rule lg:rounded-[2.5rem]";
+
+/** Narrative + deliverables, as the first panel sliding over the hero. */
 export function ServiceOverview({ service }: { service: ServiceContent }) {
   return (
-    <Section surface="subtle" className="overflow-hidden">
-      <Container>
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-          {/* Narrative */}
-          <Reveal>
-            <Badge variant="muted">Overview</Badge>
-            <Heading as={2} size="lg" className="mt-5">
-              What you get, and why it works.
-            </Heading>
-            <div className="mt-5 space-y-4 text-pretty text-base leading-relaxed text-muted-foreground">
-              {service.overview.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </div>
-          </Reveal>
+    <section
+      aria-labelledby="overview-heading"
+      className={cn("tone-base", panel)}
+    >
+      <span aria-hidden="true" className="panel-sheen" />
+      <Spotlight />
 
-          {/* Deliverables */}
-          <Reveal delay={0.1}>
-            <div className="ring-gradient relative overflow-hidden rounded-card p-7 shadow-soft sm:p-8">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-accent/15 blur-3xl"
-              />
-              <p className="relative text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                What&apos;s included
-              </p>
-              <ul className="relative mt-5 grid gap-x-6 gap-y-3.5 sm:grid-cols-2">
-                {service.deliverables.map((d) => (
-                  <li
-                    key={d}
-                    className="flex items-start gap-2.5 text-sm text-foreground"
-                  >
-                    <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-accent/12 text-accent">
-                      <Check weight="bold" className="h-2.5 w-2.5" />
-                    </span>
-                    {d}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
+      <Container className="relative py-16 sm:py-20 lg:py-24">
+        <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-4">
+            <PanelLabel>Overview</PanelLabel>
+          </div>
+          <h2
+            id="overview-heading"
+            className="text-balance font-display text-[clamp(2.25rem,5vw,5.25rem)] font-semibold leading-[0.98] tracking-[-0.045em] lg:col-span-8"
+          >
+            <StrokeLast text="What you get, and why it works." />
+          </h2>
         </div>
 
-        {/* Outcome stats */}
-        <Reveal delay={0.15}>
-          <dl className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-card border border-border bg-border sm:grid-cols-3">
-            {service.outcomes.map((o) => (
-              <div key={o.label} className="bg-card p-6 text-center sm:text-left">
-                <dt className="sr-only">{o.label}</dt>
-                <dd className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-                  {o.value}
-                </dd>
-                <p className="mt-1.5 text-sm text-muted-foreground">{o.label}</p>
-              </div>
+        <div className="mt-12 grid lg:mt-20 lg:grid-cols-12 lg:gap-8">
+          <div className="space-y-8 lg:col-span-8 lg:col-start-5 lg:space-y-10">
+            {service.overview.map((p) => (
+              <ScrollLit
+                key={p}
+                text={p}
+                className="text-pretty font-display text-[clamp(1.25rem,2.05vw,2rem)] font-medium leading-[1.32] tracking-[-0.02em]"
+              />
             ))}
-          </dl>
-        </Reveal>
+          </div>
+        </div>
+
+        <div className="mt-16 grid gap-6 lg:mt-24 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-4">
+            <PanelLabel>What&apos;s included</PanelLabel>
+          </div>
+          <ul className="grid sm:grid-cols-2 sm:gap-x-10 lg:col-span-8">
+            {service.deliverables.map((d, i) => (
+              <li
+                key={d}
+                className="view-rise flex items-baseline gap-5 border-t border-tone-rule py-5 font-display text-lg font-medium tracking-[-0.02em] sm:text-xl lg:py-6 lg:text-2xl"
+              >
+                <span className="w-5 shrink-0 font-sans text-[0.68rem] font-medium tabular-nums tracking-normal text-tone-muted">
+                  {pad(i + 1)}
+                </span>
+                {d}
+              </li>
+            ))}
+          </ul>
+        </div>
       </Container>
-    </Section>
+    </section>
+  );
+}
+
+/** Headline outcomes as giant figures on an accent panel. */
+export function ServiceOutcomes({ service }: { service: ServiceContent }) {
+  return (
+    <section
+      aria-labelledby="outcomes-label"
+      className={cn("tone-accent", panel)}
+    >
+      <span aria-hidden="true" className="panel-sheen" />
+      <Spotlight />
+      <GiantNumeral className="-bottom-[0.22em] -right-[0.05em] text-[clamp(11rem,30vw,30rem)]">
+        {service.num}
+      </GiantNumeral>
+
+      <Container className="relative flex flex-col py-10 sm:py-12 lg:min-h-[62svh] lg:py-12">
+        <div className="flex items-center justify-between gap-4 border-b border-tone-rule pb-5">
+          <PanelLabel id="outcomes-label">{service.kicker}</PanelLabel>
+          <span
+            aria-hidden="true"
+            className="text-xs font-medium tabular-nums tracking-[0.12em] text-tone-muted"
+          >
+            {service.num}
+          </span>
+        </div>
+
+        <dl className="mt-12 grid gap-10 sm:grid-cols-3 sm:gap-0 lg:mt-auto lg:pt-16">
+          {service.outcomes.map((o, i) => (
+            <div
+              key={o.label}
+              className={cn(
+                "flex flex-col",
+                i > 0 && "sm:border-l sm:border-tone-rule sm:pl-6 lg:pl-10",
+                i < service.outcomes.length - 1 && "sm:pr-6 lg:pr-10"
+              )}
+            >
+              <dt className="order-2 mt-4 max-w-[16rem] text-pretty text-sm text-tone-muted sm:text-base">
+                {o.label}
+              </dt>
+              <dd className="order-1 whitespace-nowrap font-display text-[clamp(2.75rem,5.2vw,6.25rem)] font-semibold leading-[0.9] tracking-[-0.055em]">
+                {o.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Container>
+    </section>
   );
 }

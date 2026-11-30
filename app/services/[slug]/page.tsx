@@ -1,24 +1,25 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { PanelStack, PanelStackItem } from "@/components/motion/panel-stack";
 import { ServiceDetailHero } from "@/components/sections/service-detail-hero";
-import { ServiceOverview } from "@/components/sections/service-overview";
+import {
+  ServiceOutcomes,
+  ServiceOverview,
+} from "@/components/sections/service-overview";
 import { ServiceCapabilities } from "@/components/sections/service-capabilities";
 import { Process } from "@/components/sections/process";
 import { Testimonials } from "@/components/sections/testimonials";
-import { Faq } from "@/components/sections/faq";
+import { ServicesFaq } from "@/components/sections/services-faq";
 import { OtherServices } from "@/components/sections/other-services";
 import { Contact } from "@/components/sections/contact";
-import { BrowserFrame } from "@/components/ui/browser-frame";
-import { GrowthChart } from "@/components/visuals/growth-chart";
 import { JsonLd } from "@/components/seo/json-ld";
 import { buildServiceDetailJsonLd } from "@/lib/structured-data";
 import {
   getServiceBySlug,
   serviceSlugs,
-  type ServiceContent,
+  servicesContent,
 } from "@/lib/services-data";
 import { siteConfig } from "@/lib/site";
 
@@ -61,86 +62,6 @@ export async function generateMetadata({
   };
 }
 
-/** Per-service hero visual, reusing the BrowserFrame, GrowthChart and Image. */
-function heroVisual(service: ServiceContent) {
-  const glow = (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute -inset-6 -z-10 rounded-[3rem] bg-radial-glow opacity-70 blur-2xl"
-    />
-  );
-
-  switch (service.id) {
-    case "web-development":
-      return (
-        <div className="relative">
-          {glow}
-          <BrowserFrame
-            src="/imgs/portfolioimages/mtxfinance.webp"
-            alt="A custom website built by Snaper Digital"
-            url="mtxfinance.com"
-            priority
-            sizes="(min-width: 1024px) 46vw, 90vw"
-          />
-        </div>
-      );
-    case "landing-pages":
-      return (
-        <div className="relative">
-          {glow}
-          <BrowserFrame
-            src="/imgs/portfolioimages/breinrock.webp"
-            alt="A high-converting landing page built by Snaper Digital"
-            url="breinrock.com"
-            priority
-            sizes="(min-width: 1024px) 46vw, 90vw"
-          />
-        </div>
-      );
-    case "ecommerce":
-      return (
-        <div className="relative">
-          {glow}
-          <BrowserFrame
-            src="/imgs/ecommerce-hero.webp"
-            alt="A custom headless storefront designed and built by Snaper Digital"
-            aspect="aspect-[16/9]"
-            priority
-            sizes="(min-width: 1024px) 46vw, 90vw"
-          />
-        </div>
-      );
-    case "branding":
-      return (
-        <div className="relative">
-          {glow}
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-card border border-border shadow-glow">
-            <Image
-              src="/imgs/cleandesign.webp"
-              alt="Brand and creative direction work by Snaper Digital"
-              fill
-              priority
-              sizes="(min-width: 1024px) 46vw, 90vw"
-              className="object-cover"
-            />
-          </div>
-        </div>
-      );
-    case "ai-automation":
-    default:
-      return (
-        <figure className="relative">
-          {glow}
-          <GrowthChart />
-          <figcaption className="mt-5 text-center text-sm text-muted-foreground">
-            The kind of growth clients see after we automate lead capture and
-            follow-up.
-          </figcaption>
-        </figure>
-      );
-  }
-}
-
 export default async function ServiceDetailPage({
   params,
 }: {
@@ -155,12 +76,36 @@ export default async function ServiceDetailPage({
       <JsonLd data={buildServiceDetailJsonLd(service)} />
       <Header />
       <main>
-        <ServiceDetailHero service={service} visual={heroVisual(service)} />
-        <ServiceOverview service={service} />
+        {/* Hero pins and recedes; the overview and outcome panels slide over
+            it in turn. */}
+        <PanelStack>
+          <PanelStackItem pinTop={0} depth={0.9}>
+            <ServiceDetailHero
+              service={service}
+              index={servicesContent.indexOf(service)}
+              total={servicesContent.length}
+            />
+          </PanelStackItem>
+          <PanelStackItem
+            level={0}
+            className="px-2.5 pb-2.5 sm:px-4 sm:pb-4 lg:px-5"
+            innerClassName="rounded-[1.75rem] lg:rounded-[2.5rem]"
+          >
+            <ServiceOverview service={service} />
+          </PanelStackItem>
+          <PanelStackItem
+            level={1}
+            recede={false}
+            className="px-2.5 sm:px-4 lg:px-5"
+            innerClassName="rounded-[1.75rem] lg:rounded-[2.5rem]"
+          >
+            <ServiceOutcomes service={service} />
+          </PanelStackItem>
+        </PanelStack>
         <ServiceCapabilities service={service} />
         <Process />
         <Testimonials />
-        <Faq
+        <ServicesFaq
           items={service.faqs}
           heading={`${service.kicker}, answered.`}
           intro="The questions we hear most about this service. Still unsure? Just ask."

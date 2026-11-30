@@ -15,7 +15,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   Browsers,
-  Check,
   PaintBrush,
   Robot,
   RocketLaunch,
@@ -30,7 +29,6 @@ import {
 import { Reveal } from "@/components/motion/reveal";
 import { HomeSectionHeader } from "@/components/ui/home-section-heading";
 import { CtaLink } from "@/components/ui/cta-link";
-import { contactCta } from "@/lib/site";
 import { servicesContent, type ServiceContent } from "@/lib/services-data";
 
 type Service = ServiceContent;
@@ -75,8 +73,7 @@ const SPINE_D = buildSpine();
  * Reusable scroll-drawn curvy spine. Wraps a set of rows: draws the gradient
  * line as it scrolls into view, rides a glowing comet along the exact tip, and
  * pins glow nodes at each row center. Desktop gets the full curve; mobile / no
- * pointer falls back to a light left rail with dots. Shared by the full
- * services page and the compact home preview.
+ * pointer falls back to a light left rail with dots. Used by the home preview.
  */
 function AnimatedSpine({ children }: { children: React.ReactNode }) {
   const reduce = useReducedMotion();
@@ -195,104 +192,6 @@ function AnimatedSpine({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** Full, in-depth row used on the /services page. */
-function ServiceRow({ service, index }: { service: Service; index: number }) {
-  const reduce = useReducedMotion();
-  const Icon = iconById[service.id] ?? Browsers;
-  const contentLeft = index % 2 === 0;
-
-  const content = (
-    <div className="lg:px-12">
-      <div className="flex items-center gap-4">
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-accent/20 bg-accent/10 text-accent">
-          <Icon weight="light" className="h-6 w-6" />
-        </span>
-        <span className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-accent/80">
-          {service.num} · {service.kicker}
-        </span>
-      </div>
-
-      <h3 className="mt-5 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-        {service.title}
-      </h3>
-      <p className="mt-4 max-w-lg text-pretty text-base leading-relaxed text-muted-foreground">
-        {service.desc}
-      </p>
-
-      <div className="mt-5 flex flex-wrap gap-2">
-        {service.tools.map((t) => (
-          <span
-            key={t}
-            className="rounded-pill border border-border bg-muted/60 px-3 py-1 text-xs font-medium text-muted-foreground"
-          >
-            {t}
-          </span>
-        ))}
-      </div>
-
-      <Link
-        href={`/services/${service.id}`}
-        className="group/link mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-accent underline-offset-4 hover:underline"
-      >
-        Explore {service.kicker.toLowerCase()}
-        <ArrowRight
-          weight="bold"
-          className="h-4 w-4 transition-transform duration-300 group-hover/link:translate-x-0.5"
-        />
-      </Link>
-    </div>
-  );
-
-  const visual = (
-    <div className="lg:px-12">
-      <div className="ring-gradient relative overflow-hidden rounded-card p-6 shadow-soft sm:p-7">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-accent/15 blur-3xl"
-        />
-        <p className="relative text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-          What&apos;s included
-        </p>
-        <ul className="relative mt-4 grid gap-x-5 gap-y-3 sm:grid-cols-2">
-          {service.deliverables.map((d) => (
-            <li
-              key={d}
-              className="flex items-start gap-2.5 text-sm text-foreground"
-            >
-              <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-accent/12 text-accent">
-                <Check weight="bold" className="h-2.5 w-2.5" />
-              </span>
-              {d}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  );
-
-  return (
-    <div
-      id={service.id}
-      className="relative grid scroll-mt-28 items-center gap-8 py-10 lg:min-h-[24rem] lg:grid-cols-2 lg:gap-0 lg:py-0"
-    >
-      {/* Desktop: alternate content/visual across the central spine. */}
-      <Reveal
-        y={reduce ? 0 : 28}
-        className={contentLeft ? "lg:order-1" : "lg:order-2"}
-      >
-        {content}
-      </Reveal>
-      <Reveal
-        delay={0.1}
-        y={reduce ? 0 : 28}
-        className={contentLeft ? "lg:order-2" : "lg:order-1"}
-      >
-        {visual}
-      </Reveal>
-    </div>
-  );
-}
-
 /** Compact, teaser row used on the home page preview. */
 function ServicePreviewRow({
   service,
@@ -340,28 +239,6 @@ function ServicePreviewRow({
         className={contentLeft ? "hidden lg:order-2 lg:block" : "hidden lg:order-1 lg:block"}
       />
     </div>
-  );
-}
-
-/** Full services experience — used on the /services page. */
-export function ServicesFlow() {
-  return (
-    <section className="relative w-full bg-background py-12 sm:py-16 lg:py-20">
-      <Container>
-        <AnimatedSpine>
-          {services.map((service, i) => (
-            <ServiceRow key={service.id} service={service} index={i} />
-          ))}
-        </AnimatedSpine>
-
-        {/* Single closing CTA (locked contact intent) */}
-        <Reveal className="mt-12 flex justify-center">
-          <CtaLink href={contactCta.href} size="lg">
-            {contactCta.label}
-          </CtaLink>
-        </Reveal>
-      </Container>
-    </section>
   );
 }
 

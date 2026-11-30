@@ -45,6 +45,10 @@
   --shadow-soft: 0 1px 2px rgba(10, 10, 15, 0.04),
     0 12px 32px -16px rgba(10, 10, 15, 0.12);
   --grid-line: rgba(10, 10, 15, 0.05);
+
+  /* Stacked panel surface (services pages) */
+  --panel: #f2f1f8;
+  --panel-rule: #dddbe8;
 }
 
 /* ------------------------------------------------------------------ */
@@ -78,6 +82,10 @@
   --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.4),
     0 18px 48px -24px rgba(0, 0, 0, 0.7);
   --grid-line: rgba(255, 255, 255, 0.045);
+
+  /* Stacked panel surface (services pages) */
+  --panel: #100f1a;
+  --panel-rule: #262435;
 }
 
 /* Plain (non-Tailwind) custom props reused inside token values below. */
@@ -85,6 +93,14 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Tone defaults: the page canvas. `.tone-*` classes re-map these inside a
+     panel so the same markup reads correctly on any surface. */
+  --tone-bg: var(--background);
+  --tone-fg: var(--foreground);
+  --tone-muted: var(--muted-foreground);
+  --tone-rule: var(--border-strong);
+  --tone-accent: var(--accent);
 }
 
 /* ------------------------------------------------------------------ */
@@ -106,6 +122,13 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-ring: var(--ring);
+
+  /* Tone-relative colors (see .tone-* below) */
+  --color-tone: var(--tone-bg);
+  --color-tone-fg: var(--tone-fg);
+  --color-tone-muted: var(--tone-muted);
+  --color-tone-rule: var(--tone-rule);
+  --color-tone-accent: var(--tone-accent);
 
   /* Brand accent scale (constant across themes) */
   --color-brand-50: #f3f0fe;
@@ -361,6 +384,129 @@
       inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
       inset 0 -1px 0 0 rgba(255, 255, 255, 0.04),
       0 10px 34px -14px rgba(0, 0, 0, 0.55);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Stacked panels (services pages)                                    */
+/* ------------------------------------------------------------------ */
+@layer components {
+  /* Panel tones. Content uses bg-tone / text-tone-fg / text-tone-muted /
+     border-tone-rule, so one panel markup works on all three surfaces in
+     both themes. */
+  .tone-base {
+    --tone-bg: var(--panel);
+    --tone-fg: var(--foreground);
+    --tone-muted: var(--muted-foreground);
+    --tone-rule: var(--panel-rule);
+    --tone-accent: var(--accent);
+  }
+  .tone-inverse {
+    --tone-bg: var(--foreground);
+    --tone-fg: var(--background);
+    --tone-muted: color-mix(in oklab, var(--background) 64%, var(--foreground));
+    --tone-rule: color-mix(in oklab, var(--background) 15%, var(--foreground));
+    --tone-accent: var(--accent);
+  }
+  .tone-accent {
+    --tone-bg: #6234d6;
+    --tone-fg: #ffffff;
+    --tone-muted: rgb(255 255 255 / 0.8);
+    --tone-rule: rgb(255 255 255 / 0.24);
+    --tone-accent: #d4c8fc;
+  }
+
+  /* Outlined display type. Stroke follows the surrounding tone unless
+     --stroke-c is set. */
+  .text-stroke {
+    color: transparent;
+    -webkit-text-stroke: var(--stroke-w, 1.5px)
+      var(--stroke-c, var(--tone-fg));
+  }
+
+  /* Soft light that follows the pointer across a panel (see Spotlight). */
+  .spotlight {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s var(--ease-out-quart);
+    background: radial-gradient(
+      36rem circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      color-mix(in oklab, var(--tone-fg) 8%, transparent),
+      transparent 62%
+    );
+  }
+
+  /* Faint top-left sheen so flat panels read as lit surfaces. */
+  .panel-sheen {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      90% 70% at 12% 0%,
+      color-mix(in oklab, var(--tone-fg) 6%, transparent),
+      transparent 70%
+    );
+  }
+}
+
+@media (forced-colors: active) {
+  .text-stroke {
+    color: CanvasText;
+    -webkit-text-stroke: 0;
+  }
+}
+
+/* Native <details> open/close, animated where the browser supports it.
+   Elsewhere the answer simply appears. */
+@supports selector(::details-content) {
+  .faq-item {
+    interpolate-size: allow-keywords;
+  }
+  .faq-item::details-content {
+    block-size: 0;
+    overflow-y: clip;
+    transition:
+      block-size 0.55s var(--ease-out-expo),
+      content-visibility 0.55s allow-discrete;
+  }
+  .faq-item[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* Scroll-driven typography. Pure CSS, desktop only, and only where
+   supported: everywhere else the text renders at full strength. */
+@keyframes lit {
+  from {
+    opacity: 0.16;
+  }
+}
+
+@keyframes view-rise {
+  from {
+    transform: translate3d(0, 2.25rem, 0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+    /* Words light up one after another as the paragraph scrolls up. */
+    .scroll-lit {
+      view-timeline-name: --lit;
+    }
+    .scroll-lit-word {
+      animation: lit linear both;
+      animation-timeline: --lit;
+      animation-range: cover var(--ws) cover var(--we);
+    }
+    /* Rows drift up into place as they enter the viewport. */
+    .view-rise {
+      animation: view-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
   }
 }
 

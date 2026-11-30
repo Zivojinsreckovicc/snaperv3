@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { PanelStack, PanelStackItem } from "@/components/motion/panel-stack";
 import { ServicesHero } from "@/components/sections/services-hero";
-import { ServicesFlow } from "@/components/sections/services-flow";
+import { ServicesStack } from "@/components/sections/services-stack";
 import { Process } from "@/components/sections/process";
 import { ServicesFaq, servicesFaqs } from "@/components/sections/services-faq";
 import { Contact } from "@/components/sections/contact";
@@ -43,8 +44,14 @@ export default function ServicesPage() {
       <JsonLd data={buildServicesJsonLd(serviceOfferings, servicesFaqs)} />
       <Header />
       <main>
-        <ServicesHero />
-        <ServicesFlow />
+        {/* The hero pins and recedes; each service panel then slides over
+            the one before it. */}
+        <PanelStack>
+          <PanelStackItem pinTop={0} depth={0.9}>
+            <ServicesHero />
+          </PanelStackItem>
+          <ServicesStack />
+        </PanelStack>
         <Process />
         <ServicesFaq />
         <Contact />
