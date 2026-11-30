@@ -24,6 +24,8 @@ export const siteConfig = {
   phoneSchema: "+381-63-284-701",
   // E.164-style href target for tel: links (no spaces).
   phoneHref: "tel:+38163284701",
+  // WhatsApp click-to-chat (wa.me wants digits only, no "+").
+  whatsappHref: "https://wa.me/38163284701",
   location: "Belgrade, Serbia",
   address: {
     street: "Topolice 9",

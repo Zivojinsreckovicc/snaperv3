@@ -6,6 +6,7 @@ import { DEFAULT_THEME, ThemeScript } from "@/components/theme/theme-script";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { GoogleAnalytics } from "@/components/analytics/google-analytics";
+import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import { JsonLd } from "@/components/seo/json-ld";
 import { buildSiteNavigationJsonLd } from "@/lib/structured-data";
 
@@ -92,6 +93,7 @@ export default function RootLayout({
       <body className="min-h-full bg-background font-sans text-foreground antialiased">
         <ThemeProvider>
           <MotionProvider>{children}</MotionProvider>
+          <WhatsAppButton />
         </ThemeProvider>
         <GoogleAnalytics gaId={siteConfig.gaId} />
       </body>
