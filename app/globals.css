@@ -511,6 +511,161 @@
 }
 
 /* ------------------------------------------------------------------ */
+/* About page: the story                                              */
+/* Every effect below is pure CSS and progressive: phones, reduced-   */
+/* motion visitors and browsers without scroll-driven animations get  */
+/* the same content in a plain vertical read.                         */
+/* ------------------------------------------------------------------ */
+@keyframes scroll-cue {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(260%);
+  }
+}
+
+@keyframes ink {
+  from {
+    color: transparent;
+  }
+}
+
+/* Both ends must be the same shape type: an implicit `to` of `none` can't
+   interpolate with inset(), so the browser would snap instead of easing. */
+@keyframes photo-open {
+  from {
+    clip-path: inset(9% 12% round 2.5rem);
+  }
+  to {
+    clip-path: inset(0% 0% round 1.25rem);
+  }
+}
+
+@keyframes photo-settle {
+  from {
+    transform: scale(1.16);
+  }
+}
+
+@keyframes journey-slide {
+  to {
+    transform: translate3d(calc(-1 * var(--journey-shift)), 0, 0);
+  }
+}
+
+@keyframes journey-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes tick-lit {
+  from {
+    color: var(--muted-foreground);
+  }
+  to {
+    color: var(--foreground);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+    /* The establishing shot opens from a framed card to full width. */
+    .photo-open {
+      animation: photo-open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
+    .photo-open img {
+      animation: photo-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+
+    /* Outlined headline that inks in as it reaches the reading line. */
+    .ink-on-view {
+      -webkit-text-stroke: 1.25px var(--foreground);
+      animation: ink linear both;
+      animation-timeline: view();
+      animation-range: entry 70% cover 45%;
+    }
+
+    /* Journey: vertical scroll drives a horizontal timeline. The section
+       is as tall as the horizontal travel, and its inner frame pins. */
+    .journey {
+      height: calc(100svh + var(--journey-shift));
+      view-timeline-name: --journey;
+    }
+    .journey-pin {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .journey-track {
+      display: flex;
+      align-items: stretch;
+      width: max-content;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      animation: journey-slide linear both;
+      animation-timeline: --journey;
+      animation-range: contain 0% contain 100%;
+    }
+    .journey-lead {
+      flex: none;
+      align-self: center;
+      width: var(--journey-lead);
+      padding-left: max(2.5rem, calc((100vw - 80rem) / 2 + 2.5rem));
+      padding-right: 4vw;
+    }
+    .journey-list {
+      display: flex;
+      margin: 0;
+      border: 0;
+    }
+    .journey-item {
+      flex: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.75rem;
+      width: var(--journey-item);
+      padding: 2rem 3vw;
+      border-top: 0;
+      border-left: 1px solid var(--border-strong);
+    }
+    .journey-year {
+      font-size: clamp(5.5rem, 9.5vw, 10rem);
+      color: var(--foreground);
+      -webkit-text-stroke: 1.25px var(--foreground);
+      animation: ink linear both;
+      animation-timeline: --journey;
+      animation-range: contain var(--lit-start) contain var(--lit-end);
+    }
+    .journey-scrubber,
+    .journey-hint {
+      display: block;
+    }
+    .journey-fill {
+      animation: journey-fill linear both;
+      animation-timeline: --journey;
+      animation-range: contain 0% contain 100%;
+    }
+    .journey-tick {
+      animation: tick-lit linear both;
+      animation-timeline: --journey;
+      animation-range: contain var(--lit-start) contain var(--lit-end);
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
 /* Motion preference — keep the site usable on weaker devices and     */
 /* respect reduced-motion users.                                      */
 /* ------------------------------------------------------------------ */

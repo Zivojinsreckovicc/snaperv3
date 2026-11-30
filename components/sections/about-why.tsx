@@ -1,85 +1,84 @@
-"use client";
+import { Container } from "@/components/ui";
+import { pad } from "@/components/ui/display-type";
+import { ChapterMark } from "./about-chapter";
 
-import {
-  Eye,
-  Handshake,
-  RocketLaunch,
-  Robot,
-  Target,
-  UsersThree,
-  type Icon,
-} from "@phosphor-icons/react";
-import { Badge, Container, Heading, Lead, Section } from "@/components/ui";
-import { Reveal } from "@/components/motion/reveal";
-
-const reasons: { Icon: Icon; title: string; body: string }[] = [
+const reasons: { title: string; body: string }[] = [
   {
-    Icon: UsersThree,
     title: "No project managers, no confusion",
     body: "You talk directly to the people building your project. Faster decisions, clearer communication, better results.",
   },
   {
-    Icon: Target,
     title: "Results-focused, not feature-focused",
     body: "We don't add bells and whistles just because we can. Every element serves a purpose: to drive action and grow your business.",
   },
   {
-    Icon: RocketLaunch,
     title: "Built for speed and scale",
     body: "Fast loading times, mobile-optimized, SEO-ready. Your site won't slow down as you grow, it'll grow with you.",
   },
   {
-    Icon: Robot,
     title: "Automation that actually works",
     body: "We don't just integrate AI because it's trendy. We build smart systems that handle the repetitive stuff so you can focus on growth.",
   },
   {
-    Icon: Handshake,
     title: "Long-term partnership",
     body: "We don't disappear after launch. Need updates? Have questions? Want to expand? We're here for the long haul.",
   },
   {
-    Icon: Eye,
     title: "Transparent process",
     body: "No hidden fees, no surprise costs, no confusing jargon. We explain everything in plain English and stick to our agreements.",
   },
 ];
 
+/** Chapter 04: an editorial index of reasons, ruled like a magazine page. */
 export function AboutWhy() {
   return (
-    <Section id="why-snaper" surface="default">
+    <section
+      id="why-snaper"
+      aria-labelledby="why-heading"
+      className="relative bg-background py-24 sm:py-32"
+    >
       <Container>
-        <Reveal className="max-w-2xl">
-          <Badge variant="muted">Why choose Snaper</Badge>
-          <Heading as={2} size="lg" className="mt-5">
-            What makes us different.
-          </Heading>
-          <Lead className="mt-4">
-            You have options. Here&apos;s why businesses choose us over everyone
-            else.
-          </Lead>
-        </Reveal>
-
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {reasons.map(({ Icon, title, body }, i) => (
-            <Reveal key={title} delay={(i % 3) * 0.07}>
-              <article className="group flex h-full gap-4 rounded-card border border-border bg-card p-6 shadow-soft transition-all duration-300 ease-[var(--ease-quart)] hover:-translate-y-1 hover:border-accent/40 hover:shadow-glow">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-accent/20 bg-accent/10 text-accent transition-transform duration-300 group-hover:scale-110">
-                  <Icon weight="light" className="h-5 w-5" />
-                </span>
-                <div>
-                  <h3 className="text-base font-semibold tracking-tight text-foreground">
-                    {title}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                    {body}
-                  </p>
-                </div>
-              </article>
-            </Reveal>
-          ))}
+        <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-4 lg:pt-3">
+            <ChapterMark id="why-snaper" />
+          </div>
+          <div className="lg:col-span-8">
+            <h2
+              id="why-heading"
+              className="text-balance font-display text-[clamp(2.25rem,4.6vw,4.75rem)] font-semibold leading-[0.98] tracking-[-0.045em]"
+            >
+              What makes us different.
+            </h2>
+            <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
+              You have options. Here&apos;s why businesses choose us over
+              everyone else.
+            </p>
+          </div>
         </div>
+
+        <ol className="mt-16 grid gap-x-10 sm:grid-cols-2 lg:mt-24 lg:grid-cols-3">
+          {reasons.map(({ title, body }, i) => (
+            <li
+              key={title}
+              className="group relative border-t border-border-strong pb-12 pt-7"
+            >
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 -top-px h-px origin-left scale-x-0 bg-accent transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-x-100"
+              />
+              <span className="text-xs font-medium tabular-nums text-muted-foreground transition-colors duration-300 group-hover:text-accent">
+                {pad(i + 1)}
+              </span>
+              <h3 className="mt-6 text-balance font-display text-xl font-semibold tracking-[-0.02em] text-foreground sm:text-2xl">
+                {title}
+              </h3>
+              <p className="mt-3 max-w-sm text-pretty text-base leading-relaxed text-muted-foreground">
+                {body}
+              </p>
+            </li>
+          ))}
+        </ol>
       </Container>
-    </Section>
+    </section>
   );
 }

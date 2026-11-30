@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
-import { AboutHero } from "@/components/sections/about-hero";
+import { AboutHero, AboutPrologue } from "@/components/sections/about-hero";
 import { AboutBeginning } from "@/components/sections/about-beginning";
 import { Stats } from "@/components/sections/stats";
 import { AboutValues } from "@/components/sections/about-values";
@@ -9,6 +9,8 @@ import { AboutJourney } from "@/components/sections/about-journey";
 import { AboutWhy } from "@/components/sections/about-why";
 import { AboutCta } from "@/components/sections/about-cta";
 import { AboutFaq, aboutFaqs } from "@/components/sections/about-faq";
+import { aboutChapters } from "@/components/sections/about-chapter";
+import { StoryProgress } from "@/components/sections/about-story-progress";
 import { Contact } from "@/components/sections/contact";
 import { JsonLd } from "@/components/seo/json-ld";
 import { buildAboutJsonLd } from "@/lib/structured-data";
@@ -45,6 +47,7 @@ export default function AboutPage() {
       <Header />
       <main>
         <AboutHero />
+        <AboutPrologue />
         <AboutBeginning />
         <Stats />
         <AboutValues />
@@ -54,6 +57,7 @@ export default function AboutPage() {
         <AboutFaq />
         <Contact />
       </main>
+      <StoryProgress chapters={aboutChapters} />
       <Footer />
     </>
   );
