@@ -29,7 +29,7 @@ export function AboutBeginning() {
           <div className="photo-open relative aspect-[4/3] w-full overflow-hidden rounded-[1.25rem] sm:aspect-[16/9]">
             <Image
               src="/imgs/sava-river.webp"
-              alt="Sava River in Novi Sad, Serbia, where Snaper Digital began"
+              alt="The Sava River in Belgrade, seen from Kalemegdan Fortress"
               fill
               sizes="(min-width: 1280px) 1200px, 100vw"
               className="object-cover"
@@ -41,7 +41,7 @@ export function AboutBeginning() {
           </div>
           <figcaption className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
             <MapPin weight="fill" className="h-4 w-4 text-accent" />
-            Novi Sad, Serbia, where Snaper Digital began.
+            Belgrade, Serbia, where Snaper Digital is based today.
           </figcaption>
         </figure>
 
