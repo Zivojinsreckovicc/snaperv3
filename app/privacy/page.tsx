@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo";
 import Link from "next/link";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
@@ -14,7 +15,7 @@ const PAGE_DESCRIPTION =
 export const metadata: Metadata = {
   title: { absolute: "Privacy & Cookie Policy | Snaper Digital" },
   description: PAGE_DESCRIPTION,
-  alternates: { canonical: "/privacy" },
+  alternates: pageAlternates("/privacy"),
   openGraph: {
     type: "website",
     url: `${siteConfig.url}/privacy`,

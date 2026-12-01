@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { PricingHero } from "@/components/sections/pricing-hero";
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   title: { absolute: "Web Design & AI Automation Pricing | Snaper Digital" },
   description:
     "Transparent, outcome-based pricing for websites and AI automation. See real-world ranges from shipped projects, from launch pages to full growth systems.",
-  alternates: { canonical: "/pricing" },
+  alternates: pageAlternates("/pricing"),
   openGraph: {
     type: "website",
     url: `${siteConfig.url}/pricing`,

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -56,7 +57,7 @@ export async function generateMetadata({
   return {
     title: { absolute: `${author.name} — ${author.role} | Snaper Digital` },
     description: author.metaDescription,
-    alternates: { canonical: `/authors/${author.slug}` },
+    alternates: pageAlternates(`/authors/${author.slug}`),
     openGraph: {
       type: "profile",
       url,

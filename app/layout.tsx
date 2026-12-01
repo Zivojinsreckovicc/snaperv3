@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Poppins, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/lib/site";
+import { pageAlternates } from "@/lib/seo";
 import { DEFAULT_THEME, ThemeScript } from "@/components/theme/theme-script";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { MotionProvider } from "@/components/motion/motion-provider";
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
-  alternates: { canonical: "/" },
+  alternates: pageAlternates("/"),
   openGraph: {
     type: "website",
     locale: siteConfig.locale,

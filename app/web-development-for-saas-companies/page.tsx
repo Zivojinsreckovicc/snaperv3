@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { Faq } from "@/components/sections/faq";
@@ -22,7 +23,7 @@ const description =
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
-  alternates: { canonical: path },
+  alternates: pageAlternates(path),
   openGraph: {
     type: "website",
     url: siteConfig.url + path,

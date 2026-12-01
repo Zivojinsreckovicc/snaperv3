@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { PanelStack, PanelStackItem } from "@/components/motion/panel-stack";
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   },
   description:
     "Web development, AI automation, branding, landing pages and custom headless ecommerce. Explore everything Snaper Digital designs, builds and automates.",
-  alternates: { canonical: "/services" },
+  alternates: pageAlternates("/services"),
   openGraph: {
     type: "website",
     url: `${siteConfig.url}/services`,

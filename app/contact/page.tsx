@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo";
 import Link from "next/link";
 import type { Icon } from "@phosphor-icons/react";
 import {
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
   title: { absolute: "Contact Snaper Digital | Web Design & AI Automation" },
   description:
     "Get in touch with Snaper Digital about a conversion-focused website or AI automation project. Tell us what you need — we reply within one business day.",
-  alternates: { canonical: "/contact" },
+  alternates: pageAlternates("/contact"),
   openGraph: {
     type: "website",
     url: `${siteConfig.url}/contact`,

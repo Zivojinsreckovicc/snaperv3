@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { WorkHero } from "@/components/sections/work-hero";
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   title: { absolute: "Web Design & Automation Case Studies | Snaper Digital" },
   description:
     "Explore websites and AI automation systems built by Snaper Digital and the measurable results they delivered, from fintech to real estate and SaaS.",
-  alternates: { canonical: "/work" },
+  alternates: pageAlternates("/work"),
   openGraph: {
     type: "website",
     url: `${siteConfig.url}/work`,

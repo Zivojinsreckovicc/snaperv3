@@ -8,6 +8,8 @@ export const siteConfig = {
   // Production origin (the apex redirects to www); used by metadataBase
   // and canonical/OG URLs across the site.
   url: "https://www.snaperdigital.com",
+  // Serbian twin site (snaperv3-rs repo); paired via hreflang in lib/routes.ts.
+  serbianUrl: "https://www.snaperdigital.rs",
   locale: "en_US",
   // Google Analytics 4 measurement ID (carried over from the previous site).
   gaId: "G-76QZVV1FWE",

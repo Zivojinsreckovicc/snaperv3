@@ -4,6 +4,7 @@ import { POSTS_SITEMAP_QUERY } from "@/sanity/lib/queries";
 import { serviceSlugs } from "@/lib/services-data";
 import { authorSlugs } from "@/lib/authors";
 import { siteConfig } from "@/lib/site";
+import { languageAlternates } from "@/lib/seo";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteConfig.url;
@@ -23,11 +24,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/terms",
   ].map((path) => {
     const isLegal = path === "/privacy" || path === "/terms";
+    // hreflang pairing with snaperdigital.rs, mirroring the on-page tags.
+    const languages = languageAlternates(path || "/");
     return {
       url: `${base}${path}`,
       lastModified: new Date(),
       changeFrequency: isLegal ? "yearly" : "weekly",
       priority: path === "" ? 1 : isLegal ? 0.3 : 0.8,
+      ...(languages ? { alternates: { languages } } : {}),
     };
   });
 

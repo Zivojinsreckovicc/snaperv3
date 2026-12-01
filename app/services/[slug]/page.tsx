@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
@@ -45,7 +46,7 @@ export async function generateMetadata({
   return {
     title: { absolute: service.metaTitle },
     description: service.metaDescription,
-    alternates: { canonical: `/services/${service.id}` },
+    alternates: pageAlternates(`/services/${service.id}`),
     openGraph: {
       type: "website",
       url,
