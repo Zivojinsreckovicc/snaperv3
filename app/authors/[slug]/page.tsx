@@ -296,7 +296,8 @@ export default async function AuthorPage({ params }: RouteProps) {
         </section>
 
         {/* Capability field */}
-        <section className="relative overflow-hidden border-y border-border/70 bg-background-subtle py-24 sm:py-32">
+        {/* No bottom border: the expertise list closes with its own rule. */}
+        <section className="relative overflow-hidden border-t border-border/70 bg-background-subtle py-24 sm:py-32">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-24 top-0 font-display text-[18rem] font-semibold leading-none tracking-[-0.09em] text-accent/[0.035] sm:text-[30rem]"
@@ -377,9 +378,10 @@ export default async function AuthorPage({ params }: RouteProps) {
           </Container>
         </section>
 
-        {/* Articles by this author */}
+        {/* Articles by this author (no top border: the steps grid above
+            already closes with a rule) */}
         {posts.length > 0 ? (
-          <section className="relative w-full border-t border-border/60 bg-background py-20 sm:py-24">
+          <section className="relative w-full bg-background py-20 sm:py-24">
             <Container className="max-w-5xl">
               <Reveal>
                 <Heading as={2} size="lg">

@@ -12,12 +12,20 @@ const logos = [
   "logo-7.webp",
 ];
 
-export function ClientMarquee() {
+/**
+ * Client logo strip. `bottomRule={false}` drops the closing line when the
+ * next section opens with its own rule, so two lines don't stack.
+ */
+export function ClientMarquee({ bottomRule = true }: { bottomRule?: boolean }) {
   // Two identical halves so the -50% keyframe loops seamlessly.
   const track = [...logos, ...logos];
 
   return (
-    <Section spacing="sm" surface="subtle" className="border-b border-border">
+    <Section
+      spacing="sm"
+      surface="subtle"
+      className={bottomRule ? "border-b border-border" : undefined}
+    >
       <Container>
         <p className="text-center text-sm text-muted-foreground">
           Trusted by growing businesses across industries

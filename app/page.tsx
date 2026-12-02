@@ -24,7 +24,8 @@ export default function Home() {
         <Stats />
         <BrandFilm />
         <About />
-        <ClientMarquee />
+        {/* Services opens with its own rule. */}
+        <ClientMarquee bottomRule={false} />
         <ServicesPreview />
         <Process homeHeading />
         <ServiceWebDevelopment />
