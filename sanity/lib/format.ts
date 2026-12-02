@@ -23,15 +23,21 @@ export function toPlainText(blocks: PortableTextBlock[] = []): string {
   return blocks.map(blockText).filter(Boolean).join("\n\n").trim();
 }
 
-/** URL-safe anchor id from heading text, e.g. "Why it matters" -> "why-it-matters". */
-export function slugify(text: string): string {
+/**
+ * URL-safe slug from text, e.g. "Strateško poređenje" -> "stratesko-poredjenje".
+ * Used for heading anchors and the Studio's slug "Generate" button. Accents
+ * are dropped (š -> s), but đ has no decomposed form, so it is spelled "dj"
+ * first, matching snaperdigital.rs URLs like /blog/shopify-ili-prilagodjen-web-shop.
+ */
+export function slugify(text: string, maxLength = 80): string {
   return text
     .toLowerCase()
+    .replace(/đ/g, "dj")
     .normalize("NFKD")
     .replace(/\p{M}/gu, "")
     .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 80);
+    .slice(0, maxLength)
+    .replace(/^-+|-+$/g, "");
 }
 
 /** Rough reading time in minutes from a Portable Text body (~200 wpm). */

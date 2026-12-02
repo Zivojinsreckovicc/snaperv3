@@ -1,5 +1,6 @@
 import { defineField, defineType } from "sanity";
 import { TagIcon } from "@sanity/icons";
+import { slugOptions } from "./shared";
 
 export const categoryType = defineType({
   name: "category",
@@ -15,7 +16,7 @@ export const categoryType = defineType({
     defineField({
       name: "slug",
       type: "slug",
-      options: { source: "title", maxLength: 96 },
+      options: slugOptions("title"),
       validation: (rule) => rule.required(),
     }),
     defineField({

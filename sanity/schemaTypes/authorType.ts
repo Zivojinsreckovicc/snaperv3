@@ -1,5 +1,6 @@
 import { defineField, defineType } from "sanity";
 import { UserIcon } from "@sanity/icons";
+import { slugOptions } from "./shared";
 
 export const authorType = defineType({
   name: "author",
@@ -15,7 +16,7 @@ export const authorType = defineType({
     defineField({
       name: "slug",
       type: "slug",
-      options: { source: "name", maxLength: 96 },
+      options: slugOptions("name"),
       validation: (rule) => rule.required(),
     }),
     defineField({

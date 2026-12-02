@@ -1,5 +1,6 @@
 import { defineField, defineType } from "sanity";
 import { DocumentTextIcon } from "@sanity/icons";
+import { slugOptions } from "./shared";
 
 export const postType = defineType({
   name: "post",
@@ -26,7 +27,7 @@ export const postType = defineType({
         'The address of the post, e.g. /blog/my-post. Click "Generate" to create it from the title.',
       type: "slug",
       group: "content",
-      options: { source: "title", maxLength: 96 },
+      options: slugOptions("title"),
       validation: (rule) =>
         rule.required().custom((slug) => {
           if (slug?.current && !/^[a-z0-9-]+$/.test(slug.current)) {

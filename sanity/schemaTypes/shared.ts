@@ -1,5 +1,16 @@
 import { defineArrayMember, defineField, type StringRule } from "sanity";
 import { LinkIcon } from "@sanity/icons";
+import { slugify } from "../lib/format";
+
+/**
+ * Options for slug fields. The "Generate" button spells Serbian đ as "dj"
+ * (prilagodjen), like the snaperdigital.rs URLs, instead of the default "d".
+ */
+export const slugOptions = (source: string) => ({
+  source,
+  maxLength: 96,
+  slugify: (input: string) => slugify(input, 96),
+});
 
 /**
  * Shared building blocks reused across body block types so every link, button
