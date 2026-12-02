@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typegen": "sanity schema extract --path=./sanity/extract.json && sanity typegen generate"
+    "typegen": "sanity schema extract --workspace snaperdigital --path=./sanity/extract.json && sanity typegen generate"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",
