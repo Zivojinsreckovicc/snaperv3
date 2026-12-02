@@ -17,6 +17,9 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { buildAboutJsonLd } from "@/lib/structured-data";
 import { siteConfig } from "@/lib/site";
 
+/** Re-render daily so the journey's "Today" year stays current. */
+export const revalidate = 86400;
+
 export const metadata: Metadata = {
   // `absolute` opts out of the "%s | Snaper Digital" template, tuned to the
   // ~50-60 char SEO target.

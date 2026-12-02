@@ -24,7 +24,9 @@ const milestones: { year: string; title: string; body: string }[] = [
     body: "Started incorporating AI automation into every project. Not because it's trendy, but because it actually saves our clients time and money.",
   },
   {
-    year: "2025",
+    // "Today" always shows the current year. The about page revalidates
+    // daily, so it rolls over on 1 January without a redeploy.
+    year: String(new Date().getFullYear()),
     title: "Today",
     body: "Working with businesses across Europe and beyond. Same small team, same values, bigger impact. Ready to help you write your success story.",
   },
