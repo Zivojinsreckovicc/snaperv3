@@ -211,12 +211,6 @@
   }
 }
 
-@keyframes hero-chip-float {
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
 /* Mobile content paints in its final state, without entrance compositing. */
 @media (max-width: 1023px), (pointer: coarse) {
   .animate-enter {

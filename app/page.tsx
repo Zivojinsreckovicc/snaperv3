@@ -21,7 +21,8 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <Stats />
+        {/* The hero fades into the page; a rule here would cut that blend. */}
+        <Stats topRule={false} />
         <BrandFilm />
         <About />
         {/* Services opens with its own rule. */}

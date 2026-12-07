@@ -12,9 +12,13 @@ const stats = [
   { to: 95, suffix: "%", label: "Client retention" },
 ];
 
-export function Stats() {
+export function Stats({ topRule = true }: { topRule?: boolean }) {
   return (
-    <Section spacing="md" surface="subtle" className="border-y border-border">
+    <Section
+      spacing="md"
+      surface="subtle"
+      className={topRule ? "border-y border-border" : "border-b border-border"}
+    >
       <Container>
         <div className="grid grid-cols-2 gap-y-10 lg:grid-cols-4 lg:divide-x lg:divide-border">
           {stats.map((s, i) => (

@@ -1,142 +1,79 @@
-import { Globe, TrendUp } from "@phosphor-icons/react/ssr";
+import { Globe } from "@phosphor-icons/react/ssr";
 import { Container, Eyebrow, GradientText } from "@/components/ui";
 import { CtaLink } from "@/components/ui/cta-link";
-import { HeroGlobeScene, HeroGlobeFallback } from "@/components/visuals/hero-globe";
-import { HeroBackdrop } from "@/components/visuals/hero-backdrop";
+import { HeroVideo } from "@/components/visuals/hero-video";
 import { contactCta } from "@/lib/site";
 import { Enter } from "@/components/motion/enter";
 
-/* Small floating glass stat, drifting gently over the visible globe (desktop only). */
-function FloatChip({
-  className,
-  icon,
-  title,
-  value,
-  delay,
-}: {
-  className: string;
-  icon: React.ReactNode;
-  title: string;
-  value: string;
-  delay: number;
-}) {
-  return (
-    <div className={`pointer-events-auto absolute z-10 ${className}`}>
-      <div
-        className="glass flex items-center gap-3 rounded-2xl border border-border/70 px-4 py-3 shadow-glow motion-safe:animate-[hero-chip-float_6s_ease-in-out_infinite]"
-        style={{ animationDelay: `${delay}s` }}
-      >
-        <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-accent/20 bg-accent/10 text-accent">
-          {icon}
-        </span>
-        <span className="leading-tight">
-          <span className="block text-sm font-semibold text-foreground">
-            {value}
-          </span>
-          <span className="block text-xs text-muted-foreground">{title}</span>
-        </span>
-      </div>
-    </div>
-  );
-}
+const VIDEO_SRC = "/hero-background.webm";
+const VIDEO_POSTER = "/hero-background-poster.webp";
 
 export function Hero() {
   return (
-    <section className="relative isolate min-h-[100dvh] overflow-hidden bg-background">
-      <HeroBackdrop />
-
-      {/* Visual: oversized interactive 3D Earth, anchored to the right edge and
-          deliberately bleeding off-screen (clipped by the section). Desktop only.
-
-          The globe lives inside a centered max-width frame rather than the raw
-          viewport. Up to 1536px the frame equals the viewport, so laptop/tablet
-          are unchanged; beyond that the frame caps and centers, so the globe
-          keeps tracking the content frame instead of drifting to the far edge
-          on ultra-wide (2K+) screens. Sizing is frame-relative (58%) so it
-          matches the laptop composition exactly. */}
-      <div className="absolute inset-y-0 left-1/2 z-0 hidden w-full max-w-[1536px] -translate-x-1/2 lg:block">
-        <div className="absolute inset-y-0 right-0 w-[58%] max-w-[60rem] translate-x-[12%]">
-          {/* No CSS glow box here on purpose — the 3D scene renders its own
-              circular atmosphere halo. A rectangular blurred glow div reads as
-              a square "container" around the globe. */}
-          <HeroGlobeScene />
-          <FloatChip
-            className="left-[2%] top-[26%]"
-            icon={<Globe weight="light" className="h-5 w-5" />}
-            value="Worldwide"
-            title="Remote delivery"
-            delay={0.7}
-          />
-          <FloatChip
-            className="left-[7%] bottom-[24%]"
-            icon={<TrendUp weight="bold" className="h-5 w-5" />}
-            value="+312% leads"
-            title="Avg. client growth"
-            delay={1.1}
-          />
-        </div>
+    <section className="relative isolate overflow-hidden bg-background">
+      {/* Background video. Every layer on top is a static CSS gradient that
+          resolves to the page background, so the edges dissolve into the
+          page (and into the next section) in both themes. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <HeroVideo src={VIDEO_SRC} poster={VIDEO_POSTER} />
+        {/* Vignette: darkens the frame edges toward the page color. */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_75%_at_50%_45%,transparent_45%,color-mix(in_oklab,var(--color-background)_85%,transparent)_100%)]" />
+        {/* Soft scrim behind the copy so it reads over the bright horizon. */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_45%_35%_at_50%_48%,color-mix(in_oklab,var(--color-background)_55%,transparent),transparent)]" />
+        {/* Top fade under the header. */}
+        <div className="absolute inset-x-0 top-0 h-40 bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--color-background)_70%,transparent),transparent)]" />
+        {/* Bottom fade: reaches the solid page color, so there is no seam. */}
+        <div className="absolute inset-x-0 bottom-0 h-[38%] bg-[linear-gradient(to_bottom,transparent,color-mix(in_oklab,var(--color-background)_60%,transparent)_55%,var(--color-background))]" />
       </div>
 
-      <Container className="pointer-events-none relative z-10 flex min-h-[100dvh] flex-col justify-center pb-20 pt-28 lg:pt-24">
-        {/* Copy */}
-        <div className="pointer-events-auto max-w-xl">
-          <Enter y={24}>
-            <Eyebrow>Websites and automation built to grow your business.</Eyebrow>
-          </Enter>
+      <Container className="flex min-h-[100dvh] flex-col items-center justify-center pb-32 pt-32 text-center">
+        <Enter y={24}>
+          <Eyebrow>Websites and automation built to grow your business.</Eyebrow>
+        </Enter>
 
-          <Enter
-            as="h1"
-            y={24}
-            delay={0.08}
-            className="mt-6 font-display text-[clamp(2.6rem,6vw,4.5rem)] font-semibold leading-[1.03] tracking-[-0.03em] text-balance text-foreground"
-          >
-            Web Design &amp; AI Automation for{" "}
-            <GradientText>Growing Businesses</GradientText>
-          </Enter>
+        <Enter
+          as="h1"
+          y={24}
+          delay={0.08}
+          className="mt-6 max-w-4xl font-display text-[clamp(2.6rem,6vw,4.5rem)] font-semibold leading-[1.03] tracking-[-0.03em] text-balance text-foreground"
+        >
+          Web Design &amp; AI Automation for{" "}
+          <GradientText>Growing Businesses</GradientText>
+        </Enter>
 
-          <Enter
-            as="p"
-            y={24}
-            delay={0.16}
-            className="mt-6 max-w-md text-pretty text-lg leading-relaxed text-muted-foreground"
-          >
-            We design conversion-focused sites and automation systems that bring
-            in more leads and cut the busywork that slows you down.
-          </Enter>
+        <Enter
+          as="p"
+          y={24}
+          delay={0.16}
+          className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground"
+        >
+          We design conversion-focused sites and automation systems that bring
+          in more leads and cut the busywork that slows you down.
+        </Enter>
 
-          <Enter
-            y={24}
-            delay={0.24}
-            className="mt-9 flex flex-col items-start gap-3 sm:flex-row sm:items-center"
-          >
-            <CtaLink href={contactCta.href} size="lg">
-              {contactCta.label}
-            </CtaLink>
-            <CtaLink href="/#services" variant="outline" size="lg">
-              Explore services
-            </CtaLink>
-          </Enter>
-
-          <Enter
-            y={24}
-            delay={0.32}
-            className="mt-9 flex items-center gap-3 text-sm text-muted-foreground"
-          >
-            <Globe weight="light" className="h-5 w-5 text-accent" />
-            <span>
-              Trusted by businesses in{" "}
-              <span className="font-medium text-foreground">12+ countries</span>
-            </span>
-          </Enter>
-        </div>
-
-        {/* Mobile / touch: lightweight CSS orbit fallback in normal flow */}
         <Enter
           y={24}
-          delay={0.2}
-          className="pointer-events-auto mx-auto mt-14 w-full max-w-xs lg:hidden"
+          delay={0.24}
+          className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
         >
-          <HeroGlobeFallback />
+          <CtaLink href={contactCta.href} size="lg">
+            {contactCta.label}
+          </CtaLink>
+          <CtaLink href="/#services" variant="outline" size="lg">
+            Explore services
+          </CtaLink>
+        </Enter>
+
+        <Enter
+          y={24}
+          delay={0.32}
+          className="mt-9 flex items-center justify-center gap-3 text-sm text-muted-foreground"
+        >
+          <Globe weight="light" className="h-5 w-5 text-accent" />
+          <span>
+            Trusted by businesses in{" "}
+            <span className="font-medium text-foreground">12+ countries</span>
+          </span>
         </Enter>
       </Container>
     </section>
