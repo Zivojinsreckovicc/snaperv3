@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { cn } from "@/lib/utils";
 
 /**
  * Looping, muted hero background. The poster (the video's first frame) paints
@@ -8,7 +9,16 @@ import { useEffect, useRef } from "react";
  * under reduced motion or Data Saver, where the poster simply stays.
  * Light mode inverts the night scene into a pale one, hues kept.
  */
-export function HeroVideo({ src, poster }: { src: string; poster: string }) {
+export function HeroVideo({
+  src,
+  poster,
+  className,
+}: {
+  src: string;
+  poster: string;
+  /** Extra classes, e.g. an object-position for framed crops. */
+  className?: string;
+}) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -57,7 +67,10 @@ export function HeroVideo({ src, poster }: { src: string; poster: string }) {
       disablePictureInPicture
       preload="none"
       poster={poster}
-      className="absolute inset-0 h-full w-full object-cover invert hue-rotate-180 dark:filter-none"
+      className={cn(
+        "absolute inset-0 h-full w-full object-cover invert hue-rotate-180 dark:filter-none",
+        className
+      )}
     >
       <source src={src} type="video/webm" />
     </video>
