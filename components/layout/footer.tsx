@@ -50,10 +50,14 @@ export function Footer() {
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr] lg:gap-8">
           {/* Brand + CTA */}
           <div>
-            <Link href="/" className="flex items-center gap-2.5">
+            <Link
+              href="/"
+              className="flex items-center gap-2.5"
+              aria-label={`${siteConfig.name} home`}
+            >
               <Image
                 src={siteConfig.logo}
-                alt=""
+                alt={`${siteConfig.name} logo`}
                 width={32}
                 height={30}
                 className="h-8 w-auto"
@@ -78,7 +82,7 @@ export function Footer() {
 
           {/* Services */}
           <nav aria-label="Services">
-            <h2 className="text-sm font-semibold text-foreground">Services</h2>
+            <p className="text-sm font-semibold text-foreground">Services</p>
             <ul className="mt-4 space-y-3">
               {specialistServices.map((service) => (
                 <li key={service.href + service.label}>
@@ -95,7 +99,7 @@ export function Footer() {
 
           {/* Company */}
           <nav aria-label="Company">
-            <h2 className="text-sm font-semibold text-foreground">Company</h2>
+            <p className="text-sm font-semibold text-foreground">Company</p>
             <ul className="mt-4 space-y-3">
               {company.map((c) => (
                 <li key={c.href}>

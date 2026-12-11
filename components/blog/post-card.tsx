@@ -31,6 +31,7 @@ export function PostCard({
           {post.mainImage ? (
             <SanityImage
               value={post.mainImage}
+              alt={post.mainImage.alt || post.title}
               fill
               priority={featured}
               sizes={

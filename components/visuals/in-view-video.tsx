@@ -449,7 +449,7 @@ export function InViewVideo({
 
         <Image
           src={poster}
-          alt=""
+          alt={`Video thumbnail: ${title}`}
           fill
           sizes="(min-width: 1280px) 1120px, 100vw"
           className={cn(

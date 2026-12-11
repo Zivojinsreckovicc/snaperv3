@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 type SanityImageValue = {
   asset?: { _ref?: string };
   alt?: string;
+  caption?: string;
   lqip?: string;
   dimensions?: { width: number; height: number };
 };
@@ -16,7 +17,7 @@ type SanityImageProps = {
   className?: string;
   sizes?: string;
   priority?: boolean;
-  /** Override alt (otherwise uses the image's own alt). */
+  /** Override alt (otherwise the image's own alt, then its caption). */
   alt?: string;
   /** Cover-fill mode — caller must provide a sized relative parent. */
   fill?: boolean;
@@ -39,12 +40,14 @@ export function SanityImage({
   if (!value?.asset?._ref) return null;
 
   const placeholder = value.lqip ? "blur" : "empty";
+  // `||`, not `??`: the CMS stores a cleared alt field as an empty string.
+  const resolvedAlt = alt ?? (value.alt?.trim() || value.caption?.trim() || "");
 
   if (fill) {
     return (
       <Image
         src={urlFor(value).width(width).auto("format").url()}
-        alt={alt ?? value.alt ?? ""}
+        alt={resolvedAlt}
         fill
         sizes={sizes}
         priority={priority}
@@ -63,7 +66,7 @@ export function SanityImage({
   return (
     <Image
       src={urlFor(value).width(width).height(height).fit("max").auto("format").url()}
-      alt={alt ?? value.alt ?? ""}
+      alt={resolvedAlt}
       width={width}
       height={height}
       sizes={sizes}

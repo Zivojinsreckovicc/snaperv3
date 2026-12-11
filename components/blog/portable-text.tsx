@@ -20,8 +20,7 @@ import { BlogDivider } from "./blog-divider";
 import { BlogHtmlEmbed } from "./blog-html-embed";
 import { BlogToc, type TocHeading } from "./blog-toc";
 import { blockText, slugify } from "@/sanity/lib/format";
-
-const isExternal = (href: string) => /^(https?:)?\/\//.test(href);
+import { isExternalHref, normalizeContentHref } from "@/lib/content-links";
 
 function LinkMark({
   children,
@@ -32,10 +31,11 @@ function LinkMark({
   href: string;
   openInNewTab?: boolean;
 }) {
-  const external = openInNewTab || isExternal(href);
+  const target = normalizeContentHref(href);
+  const external = openInNewTab || isExternalHref(target);
   return (
     <a
-      href={href}
+      href={target}
       target={openInNewTab ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
       className="font-medium text-accent underline underline-offset-4 transition-colors hover:text-brand-400"
@@ -74,6 +74,7 @@ const blockStyles: Record<string, PortableTextBlockComponent> = {
 const typeComponents: Record<string, PortableTextTypeComponent> = {
   image: ({ value }) => {
     if (!value?.asset) return null;
+    const imageLink = value.link ? normalizeContentHref(value.link) : null;
     const picture = (
       <div className="overflow-hidden rounded-card border border-border">
         <SanityImage value={value} sizes="(min-width: 1024px) 768px, 100vw" />
@@ -81,11 +82,11 @@ const typeComponents: Record<string, PortableTextTypeComponent> = {
     );
     return (
       <figure className="my-8">
-        {value.link ? (
+        {imageLink ? (
           <a
-            href={value.link}
-            target={isExternal(value.link) ? "_blank" : undefined}
-            rel={isExternal(value.link) ? "noopener noreferrer" : undefined}
+            href={imageLink}
+            target={isExternalHref(imageLink) ? "_blank" : undefined}
+            rel={isExternalHref(imageLink) ? "noopener noreferrer" : undefined}
             className="block transition-opacity hover:opacity-90"
           >
             {picture}

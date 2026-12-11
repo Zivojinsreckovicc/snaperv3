@@ -1,4 +1,5 @@
 import type { PortableTextComponents } from "next-sanity";
+import { isExternalHref, normalizeContentHref } from "@/lib/content-links";
 
 /**
  * Compact Portable Text components for the "simple rich text" fields
@@ -30,8 +31,8 @@ export const simpleTextComponents: PortableTextComponents = {
     ),
     em: ({ children }) => <em className="italic">{children}</em>,
     link: ({ children, value }) => {
-      const href: string = value?.href ?? "#";
-      const external = value?.openInNewTab || /^https?:\/\//.test(href);
+      const href = normalizeContentHref(value?.href ?? "#");
+      const external = value?.openInNewTab || isExternalHref(href);
       return (
         <a
           href={href}

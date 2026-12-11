@@ -86,7 +86,7 @@ export function BlogVideo({ value }: { value: VideoValue }) {
           ) : embed.thumbnail ? (
             <Image
               src={embed.thumbnail}
-              alt=""
+              alt={`Video thumbnail: ${label}`}
               fill
               sizes="(min-width: 1024px) 768px, 100vw"
               className="object-cover transition-transform duration-500 ease-[var(--ease-quart)] group-hover:scale-[1.03]"

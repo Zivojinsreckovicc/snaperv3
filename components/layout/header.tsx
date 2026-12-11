@@ -21,7 +21,7 @@ function Logo({ onClick }: { onClick?: () => void }) {
     >
       <Image
         src={siteConfig.logo}
-        alt=""
+        alt={`${siteConfig.name} logo`}
         width={30}
         height={28}
         className="h-7 w-auto"

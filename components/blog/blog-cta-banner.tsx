@@ -3,6 +3,7 @@ import { ArrowRight, Phone } from "@phosphor-icons/react/ssr";
 import { CtaLink } from "@/components/ui/cta-link";
 import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { normalizeContentHref } from "@/lib/content-links";
 
 type CtaLinkValue = {
   label?: string;
@@ -69,7 +70,7 @@ export function BlogCtaBanner({ value }: { value: CtaBannerValue }) {
   const secondaryLink = secondary ? (
     onSolid ? (
       <Link
-        href={secondary.href!}
+        href={normalizeContentHref(secondary.href!)}
         target={secondary.openInNewTab ? "_blank" : undefined}
         rel={secondary.openInNewTab ? "noopener noreferrer" : undefined}
         className="group inline-flex items-center gap-1.5 text-sm font-medium text-white/90 underline-offset-4 transition-colors hover:text-white hover:underline"
@@ -82,7 +83,7 @@ export function BlogCtaBanner({ value }: { value: CtaBannerValue }) {
       </Link>
     ) : (
       <CtaLink
-        href={secondary.href!}
+        href={normalizeContentHref(secondary.href!)}
         variant="outline"
         openInNewTab={secondary.openInNewTab}
       >
@@ -93,7 +94,7 @@ export function BlogCtaBanner({ value }: { value: CtaBannerValue }) {
 
   const primaryLink = (
     <CtaLink
-      href={primary.href!}
+      href={normalizeContentHref(primary.href!)}
       variant={onSolid ? "inverted" : "gradient"}
       size={variant === "split" ? "md" : "lg"}
       openInNewTab={primary.openInNewTab}

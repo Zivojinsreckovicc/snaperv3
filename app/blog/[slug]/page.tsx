@@ -23,6 +23,17 @@ export const revalidate = 60;
 
 type RouteProps = { params: Promise<{ slug: string }> };
 
+const TITLE_SUFFIX = " | Snaper Digital";
+/** Search results start cutting titles off at about 60 characters. */
+const TITLE_MAX = 60;
+
+/** Post <title>: adds the brand suffix only when the result still fits. */
+function postTitle(title: string): string {
+  const base = title.trim();
+  const branded = `${base}${TITLE_SUFFIX}`;
+  return branded.length <= TITLE_MAX ? branded : base;
+}
+
 export async function generateStaticParams() {
   try {
     const slugs = await client
@@ -58,10 +69,12 @@ export async function generateMetadata({
   const ogImage = post.seo?.ogImage
     ? urlFor(post.seo.ogImage).width(1200).height(630).fit("crop").url()
     : siteConfig.ogImage;
+  // Trimmed: CMS values can carry stray line breaks from pasted copy.
+  const description = post.seo?.description?.trim() || undefined;
 
   return {
-    title: { absolute: `${post.seo?.title ?? post.title} | Snaper Digital` },
-    description: post.seo?.description,
+    title: { absolute: postTitle(post.seo?.title ?? post.title) },
+    description,
     // Only set when filled in: an explicit `keywords` key (even empty) would
     // replace the site-wide keywords from the root layout.
     ...(post.seo?.keywords?.length ? { keywords: post.seo.keywords } : {}),
@@ -71,7 +84,7 @@ export async function generateMetadata({
       type: "article",
       url,
       title: post.seo?.title ?? post.title,
-      description: post.seo?.description,
+      description,
       publishedTime: post.publishedAt,
       modifiedTime: post._updatedAt,
       authors: post.author?.name ? [post.author.name] : undefined,
@@ -80,7 +93,7 @@ export async function generateMetadata({
     twitter: {
       card: "summary_large_image",
       title: post.seo?.title ?? post.title,
-      description: post.seo?.description,
+      description,
       images: [ogImage],
     },
   };
@@ -219,6 +232,7 @@ export default async function BlogPostPage({ params }: RouteProps) {
                         <span className="relative h-11 w-11 overflow-hidden rounded-full border border-border transition-colors group-hover:border-accent">
                           <SanityImage
                             value={post.author.image}
+                            alt={post.author?.image?.alt || post.author?.name}
                             fill
                             width={88}
                             sizes="44px"
@@ -242,6 +256,7 @@ export default async function BlogPostPage({ params }: RouteProps) {
                         <span className="relative h-11 w-11 overflow-hidden rounded-full border border-border">
                           <SanityImage
                             value={post.author.image}
+                            alt={post.author?.image?.alt || post.author?.name}
                             fill
                             width={88}
                             sizes="44px"
@@ -272,6 +287,7 @@ export default async function BlogPostPage({ params }: RouteProps) {
                 <div className="relative aspect-[16/9] overflow-hidden rounded-card border border-border shadow-glow">
                   <SanityImage
                     value={post.mainImage}
+                    alt={post.mainImage.alt || post.title}
                     fill
                     priority
                     sizes="(min-width: 1024px) 896px, 100vw"
@@ -292,6 +308,7 @@ export default async function BlogPostPage({ params }: RouteProps) {
                   <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border border-border">
                     <SanityImage
                       value={post.author.image}
+                      alt={post.author?.image?.alt || post.author?.name}
                       fill
                       width={112}
                       sizes="56px"

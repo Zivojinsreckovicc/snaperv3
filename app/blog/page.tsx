@@ -113,6 +113,8 @@ export default async function BlogPage() {
               </div>
             ) : (
               <>
+                {/* Keeps the outline h1 -> h2 -> h3 (post cards are h3). */}
+                <h2 className="sr-only">All articles</h2>
                 {featured ? (
                   <PostCard post={featured} featured />
                 ) : null}

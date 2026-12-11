@@ -15,6 +15,11 @@ const nextConfig: NextConfig = {
     return legacyRedirects;
   },
   images: {
+    // Next's default list ends at 3840, which is also the fallback `src`
+    // crawlers fetch, so they flagged screenshots as over 100 kB. No layout
+    // renders an image wider than ~1300 CSS px, so 2048 still covers 2x
+    // (retina) screens.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
     remotePatterns: [
       {
         protocol: "https",

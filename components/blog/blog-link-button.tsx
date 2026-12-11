@@ -1,5 +1,6 @@
 import { CtaLink } from "@/components/ui/cta-link";
 import { cn } from "@/lib/utils";
+import { normalizeContentHref } from "@/lib/content-links";
 
 export type LinkButtonValue = {
   label?: string;
@@ -20,7 +21,7 @@ export function BlogLinkButton({ value }: { value: LinkButtonValue }) {
       )}
     >
       <CtaLink
-        href={value.href}
+        href={normalizeContentHref(value.href)}
         variant={value.variant === "outline" ? "outline" : "gradient"}
         openInNewTab={value.openInNewTab}
       >
