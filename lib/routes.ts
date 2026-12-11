@@ -40,6 +40,11 @@ export const routePairs: { en: string; sr: string }[] = [
     en: `/authors/${slug}`,
     sr: `/autori/${slug}`,
   })),
+  { en: "/services/seo", sr: "/usluge/seo-optimizacija" },
+  {
+    en: "/services/generative-engine-optimization",
+    sr: "/usluge/geo-optimizacija",
+  },
   {
     en: "/web-development-for-saas-companies",
     sr: "/izrada-sajtova-za-saas-kompanije",

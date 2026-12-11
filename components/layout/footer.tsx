@@ -26,6 +26,11 @@ const specialistServices = [
             ? "/services"
             : "/services/" + service.slug,
   })),
+  { label: "SEO Services", href: "/services/seo" },
+  {
+    label: "Generative Engine Optimization",
+    href: "/services/generative-engine-optimization",
+  },
   {
     label: "Web Development for SaaS",
     href: "/web-development-for-saas-companies",

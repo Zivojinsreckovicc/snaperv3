@@ -2,6 +2,7 @@ import { brandFilm, primaryNav, services, siteConfig } from "@/lib/site";
 import { projects } from "@/lib/projects";
 import { pricingTiers } from "@/lib/pricing";
 import type { AuthorProfile } from "@/lib/authors";
+import type { SearchServicePage } from "@/lib/search-services";
 
 /**
  * Builds the site-wide SiteNavigationElement graph from `primaryNav`. Rendered
@@ -519,6 +520,101 @@ export function buildSaasMarketingWebsiteJsonLd(
           "@type": "Question",
           name: faq.question,
           acceptedAnswer: { "@type": "Answer", text: faq.answer },
+        })),
+      },
+    ],
+  };
+}
+
+/**
+ * Builds WebPage, Service, Person (author), BreadcrumbList and FAQPage nodes
+ * for the SEO / GEO service landings. The author's Person @id matches the one
+ * on their /authors profile page, so the graphs connect for EEAT.
+ */
+export function buildSearchServiceJsonLd(
+  page: SearchServicePage,
+  author: AuthorProfile
+) {
+  const orgId = `${siteConfig.url}/#organization`;
+  const url = `${siteConfig.url}${page.path}`;
+  const authorUrl = `${siteConfig.url}/authors/${author.slug}`;
+  const personId = `${authorUrl}/#person`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}/#webpage`,
+        url,
+        name: page.metaTitle,
+        description: page.metaDescription,
+        isPartOf: { "@id": `${siteConfig.url}/#website` },
+        about: { "@id": `${url}/#service` },
+        breadcrumb: { "@id": `${url}/#breadcrumb` },
+        author: { "@id": personId },
+        reviewedBy: { "@id": personId },
+        publisher: { "@id": orgId },
+        dateModified: page.dateModified,
+        inLanguage: "en",
+      },
+      {
+        "@type": "Service",
+        "@id": `${url}/#service`,
+        name: page.name,
+        description: page.metaDescription,
+        serviceType: page.serviceType,
+        url,
+        provider: { "@id": orgId },
+        areaServed: "Worldwide",
+        audience: {
+          "@type": "BusinessAudience",
+          audienceType: "B2B companies and small to mid-sized businesses",
+        },
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: `${page.name} deliverables`,
+          itemListElement: [
+            page.audit.badge,
+            ...page.services.items.map((s) => s.title),
+          ].map((name) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name },
+          })),
+        },
+      },
+      {
+        "@type": "Person",
+        "@id": personId,
+        name: author.name,
+        url: authorUrl,
+        jobTitle: author.role,
+        description: author.tagline,
+        image: author.image ? `${siteConfig.url}${author.image}` : undefined,
+        knowsAbout: author.expertise,
+        worksFor: { "@id": orgId },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}/#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.url },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Services",
+            item: `${siteConfig.url}/services`,
+          },
+          { "@type": "ListItem", position: 3, name: page.name, item: url },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${url}/#faq`,
+        mainEntity: page.faqs.map((f) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: { "@type": "Answer", text: f.answer },
         })),
       },
     ],

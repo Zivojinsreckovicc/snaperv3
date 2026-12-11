@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { absoluteUrl, serbianUrlFor } from "@/lib/routes";
+import { siteConfig } from "@/lib/site";
 
 /**
  * hreflang map for a path: `en` (this page), `sr` (its snaperdigital.rs twin)
@@ -22,4 +23,34 @@ export function languageAlternates(
 export function pageAlternates(path: string): Metadata["alternates"] {
   const languages = languageAlternates(path);
   return { canonical: path, ...(languages ? { languages } : {}) };
+}
+
+/**
+ * Full metadata (title, description, canonical + hreflang, OG, Twitter) for a
+ * standalone landing page whose copy lives in a typed content object.
+ */
+export function landingMetadata(page: {
+  path: string;
+  metaTitle: string;
+  metaDescription: string;
+}): Metadata {
+  const { path, metaTitle: title, metaDescription: description } = page;
+  return {
+    title: { absolute: title },
+    description,
+    alternates: pageAlternates(path),
+    openGraph: {
+      type: "website",
+      url: absoluteUrl(path),
+      title,
+      description,
+      images: [{ url: siteConfig.ogImage }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [siteConfig.ogImage],
+    },
+  };
 }

@@ -65,6 +65,11 @@ export const primaryNav: NavItem[] = [
       { label: "Brand & Creative", href: "/services/branding" },
       { label: "Landing Pages", href: "/services/landing-pages" },
       { label: "Headless Ecommerce", href: "/services/ecommerce" },
+      { label: "SEO Services", href: "/services/seo" },
+      {
+        label: "GEO (AI Search)",
+        href: "/services/generative-engine-optimization",
+      },
       { label: "All Services", href: "/services" },
     ],
   },

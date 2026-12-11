@@ -30,8 +30,8 @@ export const legacyRedirects: Redirect[] = [
   { source: "/web-development.html", destination: "/services/web-development", permanent: true },
   { source: "/ai-automation", destination: "/services/ai-automation", permanent: true },
   { source: "/ai-automation.html", destination: "/services/ai-automation", permanent: true },
-  { source: "/seo-optimisation", destination: "/services", permanent: true },
-  { source: "/seo-optimisation.html", destination: "/services", permanent: true },
+  { source: "/seo-optimisation", destination: "/services/seo", permanent: true },
+  { source: "/seo-optimisation.html", destination: "/services/seo", permanent: true },
 
   // Contact & home (.html variants from the static build)
   { source: "/contact.html", destination: "/contact", permanent: true },

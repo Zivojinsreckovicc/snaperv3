@@ -3,6 +3,7 @@ import { client } from "@/sanity/lib/client";
 import { POSTS_SITEMAP_QUERY } from "@/sanity/lib/queries";
 import { serviceSlugs } from "@/lib/services-data";
 import { authorSlugs } from "@/lib/authors";
+import { searchServicePages } from "@/lib/search-services";
 import { siteConfig } from "@/lib/site";
 import { languageAlternates } from "@/lib/seo";
 
@@ -18,6 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/contact",
     "/blog",
     "/web-development-for-saas-companies",
+    ...searchServicePages.map((p) => p.path),
     ...serviceSlugs.map((slug) => `/services/${slug}`),
     ...authorSlugs.map((slug) => `/authors/${slug}`),
     "/privacy",
