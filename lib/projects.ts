@@ -25,7 +25,6 @@ export type Project = {
 
 export type ProjectCategory =
   | "Fintech"
-  | "SaaS"
   | "Real Estate"
   | "Consulting"
   | "Education";
@@ -47,7 +46,7 @@ export const projects: Project[] = [
     src: "/imgs/portfolioimages/breinrock.webp",
     url: "breinrock.com",
     title: "Breinrock",
-    category: "SaaS",
+    category: "Fintech",
     blurb: "Bold product marketing with a sharp, modern edge and crisp motion.",
     result: "2.1x demo signups",
     tags: ["Web Design", "Development", "Motion"],
@@ -102,7 +101,6 @@ export const projects: Project[] = [
 /** Distinct categories, in display order, for the /work filter bar. */
 export const projectCategories = [
   "Fintech",
-  "SaaS",
   "Real Estate",
   "Consulting",
   "Education",
