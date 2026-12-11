@@ -1,7 +1,16 @@
 import type { NextConfig } from "next";
 import { legacyRedirects } from "./lib/legacy-redirects";
+import { securityHeaders, studioSecurityHeaders } from "./lib/security-headers";
 
 const nextConfig: NextConfig = {
+  async headers() {
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Later entries win: the Studio gets its own, looser CSP.
+      { source: "/studio", headers: studioSecurityHeaders },
+      { source: "/studio/:path*", headers: studioSecurityHeaders },
+    ];
+  },
   async redirects() {
     return legacyRedirects;
   },
