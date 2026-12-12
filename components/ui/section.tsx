@@ -1,6 +1,8 @@
 import { cn } from "@/lib/utils";
 
 const spacing = {
+  // For a strip that borrows the spacing of the sections around it.
+  none: "",
   sm: "py-12 sm:py-16",
   md: "py-16 sm:py-24",
   lg: "py-24 sm:py-32",

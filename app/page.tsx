@@ -5,6 +5,7 @@ import { Stats } from "@/components/sections/stats";
 import { BrandFilm } from "@/components/sections/brand-film";
 import { About } from "@/components/sections/about";
 import { ClientMarquee } from "@/components/sections/client-marquee";
+import { AwwwardsNomination } from "@/components/sections/awwwards-nomination";
 import { ServicesPreview } from "@/components/sections/services-flow";
 import { Process } from "@/components/sections/process";
 import { ServiceWebDevelopment } from "@/components/sections/service-web-development";
@@ -27,6 +28,7 @@ export default function Home() {
         <About />
         {/* Services opens with its own rule. */}
         <ClientMarquee bottomRule={false} />
+        <AwwwardsNomination />
         <ServicesPreview />
         <Process homeHeading />
         <ServiceWebDevelopment />
