@@ -88,7 +88,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         <div className="relative transition-transform duration-500 ease-out group-hover:-translate-y-1">
           <BrowserFrame
             src={project.src}
-            alt={`${project.title}, a website built by Snaper Digital`}
+            alt={project.imageAlt ?? `${project.title}, a website built by Snaper Digital`}
+            title={project.imageTitle}
             url={project.url}
             aspect="aspect-[16/10]"
             sizes="(min-width: 1024px) 46vw, 92vw"

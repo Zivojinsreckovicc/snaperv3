@@ -6,6 +6,10 @@
 export type Project = {
   /** Screenshot in /public/imgs/portfolioimages. */
   src: string;
+  /** Descriptive alt text for the screenshot (falls back to a generic one). */
+  imageAlt?: string;
+  /** Tooltip `title` for the screenshot. */
+  imageTitle?: string;
   /** Live domain — doubles as the browser-frame address label. */
   url: string;
   title: string;
@@ -43,7 +47,10 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    src: "/imgs/portfolioimages/breinrock.webp",
+    src: "/imgs/portfolioimages/breinrock-fintech-website-homepage.webp",
+    imageAlt:
+      "Breinrock fintech website homepage with the “Making payments human again” hero, multi-currency account balances and a USD to EUR converter",
+    imageTitle: "Breinrock — fintech website designed and built by Snaper Digital",
     url: "breinrock.com",
     title: "Breinrock",
     category: "Fintech",

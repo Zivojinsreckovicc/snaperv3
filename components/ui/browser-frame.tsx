@@ -4,6 +4,8 @@ import { cn } from "@/lib/utils";
 type BrowserFrameProps = {
   src: string;
   alt: string;
+  /** Optional tooltip `title` on the screenshot. */
+  title?: string;
   /** Address-bar label, e.g. a client domain. */
   url?: string;
   priority?: boolean;
@@ -21,6 +23,7 @@ type BrowserFrameProps = {
 export function BrowserFrame({
   src,
   alt,
+  title,
   url,
   priority = false,
   sizes = "(min-width: 1024px) 40vw, 90vw",
@@ -55,6 +58,7 @@ export function BrowserFrame({
           <Image
             src={src}
             alt={alt}
+            title={title}
             fill
             priority={priority}
             sizes={sizes}
