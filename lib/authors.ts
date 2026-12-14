@@ -16,6 +16,15 @@ export type AuthorProfile = {
   tagline: string;
   /** Local profile photo in /public. Omit to render the monogram fallback. */
   image?: string;
+  /** Descriptive alt text for `image` (who, role, what the photo shows). */
+  imageAlt?: string;
+  /** Tooltip `title` for `image`. */
+  imageTitle?: string;
+  /**
+   * Tight square head-and-shoulders crop for small round avatars. Falls back
+   * to `image`, which is fine when the photo is already square.
+   */
+  avatar?: string;
   /** Two-letter monogram used when there's no photo. */
   initials: string;
   location: string;
@@ -38,6 +47,9 @@ export const authors: AuthorProfile[] = [
     tagline:
       "I help businesses grow with fast, high-converting websites and smart automation.",
     image: "/imgs/zivojin-sreckovic.webp",
+    imageAlt:
+      "Zivojin Srećković, founder of Snaper Digital, in a black suit and white shirt with arms crossed against a dark purple backdrop",
+    imageTitle: "Zivojin Srećković — Founder & Web Engineer at Snaper Digital",
     initials: "ZS",
     location: "Belgrade, Serbia",
     metaDescription:
@@ -70,6 +82,11 @@ export const authors: AuthorProfile[] = [
     role: "SEO Analyst",
     tagline:
       "SEO for B2B SaaS and fintech — from content strategy to Generative Engine Optimization.",
+    image: "/imgs/mihailo-dencev-seo-analyst.webp",
+    imageAlt:
+      "Mihailo Denčev, SEO Analyst at Snaper Digital, seated in a dark coat, white shirt and glasses in a black-and-white portrait",
+    imageTitle: "Mihailo Denčev — SEO Analyst at Snaper Digital",
+    avatar: "/imgs/mihailo-dencev-seo-analyst-avatar.webp",
     initials: "MD",
     location: "Working worldwide",
     metaDescription:

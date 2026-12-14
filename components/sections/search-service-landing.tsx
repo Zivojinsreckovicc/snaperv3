@@ -78,8 +78,9 @@ function formatReviewed(iso: string) {
 function AuthorAvatar({ author, size }: { author: AuthorProfile; size: number }) {
   return author.image ? (
     <Image
-      src={author.image}
-      alt={author.name}
+      src={author.avatar ?? author.image}
+      alt={author.imageAlt ?? author.name}
+      title={author.imageTitle}
       width={size}
       height={size}
       className="shrink-0 rounded-full object-cover"

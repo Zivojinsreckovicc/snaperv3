@@ -49,11 +49,12 @@ export function AuthorCard({
           {author.image ? (
             <Image
               src={author.image}
-              alt={`${author.name}, ${author.role} at ${siteConfig.name}`}
+              alt={author.imageAlt ?? `${author.name}, ${author.role} at ${siteConfig.name}`}
+              title={author.imageTitle}
               fill
               priority={priority}
               sizes="(min-width: 1280px) 500px, (min-width: 1024px) 40vw, 100vw"
-              className="object-cover object-center transition-transform duration-700 ease-[var(--ease-quart)] group-hover:scale-[1.04]"
+              className="object-cover object-[50%_15%] transition-transform duration-700 ease-[var(--ease-quart)] group-hover:scale-[1.04]"
             />
           ) : (
             <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[linear-gradient(150deg,var(--color-brand-500),var(--color-brand-800))]">

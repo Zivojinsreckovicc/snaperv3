@@ -108,11 +108,12 @@ function AuthorPortrait({
         {author.image ? (
           <Image
             src={author.image}
-            alt={`${author.name}, ${author.role} at ${siteConfig.name}`}
+            alt={author.imageAlt ?? `${author.name}, ${author.role} at ${siteConfig.name}`}
+            title={author.imageTitle}
             fill
             priority
             sizes="(min-width: 1280px) 470px, (min-width: 1024px) 40vw, (min-width: 640px) 70vw, 100vw"
-            className="object-cover object-center"
+            className="object-cover object-[50%_15%]"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center bg-[linear-gradient(150deg,var(--color-brand-500),var(--color-brand-700))]">
