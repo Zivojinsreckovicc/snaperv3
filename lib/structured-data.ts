@@ -147,7 +147,7 @@ export function buildBlogIndexJsonLd(
 /**
  * Builds the JSON-LD graph for an author profile page (/authors/[slug]): a
  * ProfilePage whose mainEntity is a Person (jobTitle, knowsAbout, worksFor the
- * Organization), plus a Home -> Blog -> {name} BreadcrumbList. Reuses the
+ * Organization), plus a Home -> Authors -> {name} BreadcrumbList. Reuses the
  * Organization @id for a connected graph.
  */
 export function buildAuthorJsonLd(author: AuthorProfile) {
@@ -191,10 +191,74 @@ export function buildAuthorJsonLd(author: AuthorProfile) {
           {
             "@type": "ListItem",
             position: 2,
-            name: "Blog",
-            item: `${siteConfig.url}/blog`,
+            name: "Authors",
+            item: `${siteConfig.url}/authors`,
           },
           { "@type": "ListItem", position: 3, name: author.name, item: url },
+        ],
+      },
+    ],
+  };
+}
+
+/**
+ * Builds the JSON-LD graph for the authors index (/authors): a CollectionPage
+ * whose mainEntity is an ItemList of the team's Person nodes, plus a
+ * Home -> Authors BreadcrumbList. Each Person reuses the @id from its profile
+ * page so the graphs connect.
+ */
+export function buildAuthorsIndexJsonLd(
+  list: AuthorProfile[],
+  description: string,
+) {
+  const orgId = `${siteConfig.url}/#organization`;
+  const url = `${siteConfig.url}/authors`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${url}/#webpage`,
+        url,
+        name: `${siteConfig.name} Authors`,
+        description,
+        isPartOf: { "@id": `${siteConfig.url}/#website` },
+        about: { "@id": orgId },
+        mainEntity: { "@id": `${url}/#authors` },
+        inLanguage: "en",
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${url}/#authors`,
+        numberOfItems: list.length,
+        itemListElement: list.map((author, i) => {
+          const profileUrl = `${url}/${author.slug}`;
+          return {
+            "@type": "ListItem",
+            position: i + 1,
+            url: profileUrl,
+            item: {
+              "@type": "Person",
+              "@id": `${profileUrl}/#person`,
+              name: author.name,
+              url: profileUrl,
+              jobTitle: author.role,
+              image: author.image
+                ? `${siteConfig.url}${author.image}`
+                : undefined,
+              knowsAbout: author.expertise,
+              worksFor: { "@id": orgId },
+            },
+          };
+        }),
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}/#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.url },
+          { "@type": "ListItem", position: 2, name: "Authors", item: url },
         ],
       },
     ],

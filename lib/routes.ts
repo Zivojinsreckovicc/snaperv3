@@ -35,6 +35,7 @@ export const routePairs: { en: string; sr: string }[] = [
   { en: "/pricing", sr: "/cene" },
   { en: "/contact", sr: "/kontakt" },
   { en: "/blog", sr: "/blog" },
+  { en: "/authors", sr: "/autori" },
   // Author slugs are shared by both sites.
   ...authorSlugs.map((slug) => ({
     en: `/authors/${slug}`,

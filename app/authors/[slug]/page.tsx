@@ -178,8 +178,8 @@ export default async function AuthorPage({ params }: RouteProps) {
                   Home
                 </Link>
                 <CaretRight weight="bold" className="h-3.5 w-3.5 opacity-60" />
-                <Link href="/blog" className="transition-colors hover:text-foreground">
-                  Blog
+                <Link href="/authors" className="transition-colors hover:text-foreground">
+                  Authors
                 </Link>
                 <CaretRight weight="bold" className="h-3.5 w-3.5 opacity-60" />
                 <span className="line-clamp-1 text-foreground">{author.name}</span>
