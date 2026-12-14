@@ -1,7 +1,7 @@
 import { brandFilm, primaryNav, services, siteConfig } from "@/lib/site";
 import { projects } from "@/lib/projects";
 import { pricingTiers } from "@/lib/pricing";
-import type { AuthorProfile } from "@/lib/authors";
+import { authorSameAs, type AuthorProfile } from "@/lib/authors";
 import type { SearchServicePage } from "@/lib/search-services";
 
 /**
@@ -179,9 +179,7 @@ export function buildAuthorJsonLd(author: AuthorProfile) {
         image: author.image ? `${siteConfig.url}${author.image}` : undefined,
         knowsAbout: author.expertise,
         worksFor: { "@id": orgId },
-        sameAs: author.socials.length
-          ? author.socials.map((s) => s.href)
-          : undefined,
+        sameAs: authorSameAs(author),
       },
       {
         "@type": "BreadcrumbList",
@@ -249,6 +247,7 @@ export function buildAuthorsIndexJsonLd(
                 : undefined,
               knowsAbout: author.expertise,
               worksFor: { "@id": orgId },
+              sameAs: authorSameAs(author),
             },
           };
         }),
@@ -657,6 +656,7 @@ export function buildSearchServiceJsonLd(
         image: author.image ? `${siteConfig.url}${author.image}` : undefined,
         knowsAbout: author.expertise,
         worksFor: { "@id": orgId },
+        sameAs: authorSameAs(author),
       },
       {
         "@type": "BreadcrumbList",

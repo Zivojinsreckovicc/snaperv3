@@ -11,6 +11,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { Container, Eyebrow, GradientText, Heading } from "@/components/ui";
 import { CtaLink } from "@/components/ui/cta-link";
 import { PostCard } from "@/components/blog/post-card";
+import { SocialIcon } from "@/components/blog/author-social-icon";
 import { JsonLd } from "@/components/seo/json-ld";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { POSTS_BY_AUTHOR_QUERY } from "@/sanity/lib/queries";
@@ -225,6 +226,19 @@ export default async function AuthorPage({ params }: RouteProps) {
                   >
                     Read the blog
                   </Link>
+                  {author.socials.map((social) => (
+                    <a
+                      key={social.href}
+                      href={social.href}
+                      target="_blank"
+                      rel="me noopener noreferrer"
+                      aria-label={`${author.name} on ${social.label} (opens in a new tab)`}
+                      title={`${author.name} on ${social.label}`}
+                      className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-border-strong text-foreground transition-colors hover:border-accent hover:text-accent"
+                    >
+                      <SocialIcon label={social.label} className="h-5 w-5" />
+                    </a>
+                  ))}
                 </div>
 
                 <dl className="mt-12 grid grid-cols-3 border-y border-border/80 py-5 sm:mt-14 sm:py-6">

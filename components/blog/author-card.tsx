@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, MapPin } from "@phosphor-icons/react/ssr";
 import { Reveal } from "@/components/motion/reveal";
 import { Eyebrow, GradientText } from "@/components/ui";
+import { SocialIcon } from "./author-social-icon";
 import type { AuthorProfile } from "@/lib/authors";
 import { siteConfig } from "@/lib/site";
 
@@ -12,8 +13,9 @@ const VISIBLE_SKILLS = 4;
 /**
  * Roster entry on the /authors index: a framed portrait beside the author's
  * name, positioning line, highlight rail and top specialties. The whole card
- * links to the profile (same pattern as PostCard). `reverse` mirrors the
- * layout on large screens so a stacked roster alternates like a spread.
+ * links to the profile through a full-bleed overlay link, so the social links
+ * can sit above it as their own targets (links can't nest). `reverse` mirrors
+ * the layout on large screens so a stacked roster alternates like a spread.
  */
 export function AuthorCard({
   author,
@@ -36,10 +38,14 @@ export function AuthorCard({
 
   return (
     <Reveal>
-      <Link
-        href={`/authors/${author.slug}`}
-        className="group relative grid gap-3 overflow-hidden rounded-[2rem] border border-border bg-card p-3 shadow-soft transition-all duration-500 ease-[var(--ease-quart)] hover:-translate-y-1 hover:border-accent/40 hover:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:rounded-[2.5rem] sm:p-4 lg:grid-cols-12"
-      >
+      <article className="group relative grid gap-3 overflow-hidden rounded-[2rem] border border-border bg-card p-3 shadow-soft transition-all duration-500 ease-[var(--ease-quart)] hover:-translate-y-1 hover:border-accent/40 hover:shadow-glow sm:rounded-[2.5rem] sm:p-4 lg:grid-cols-12">
+        {/* Card-wide profile link: z-[1] sits over the content, under the socials. */}
+        <Link
+          href={`/authors/${author.slug}`}
+          aria-label={`View ${author.name}'s profile`}
+          className="absolute inset-0 z-[1] rounded-[inherit] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+        />
+
         {/* Portrait */}
         <div
           className={`relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-muted sm:aspect-[16/11] sm:rounded-[2rem] lg:col-span-5 lg:aspect-auto lg:min-h-[36rem] ${
@@ -80,6 +86,24 @@ export function AuthorCard({
             <MapPin weight="fill" className="h-3.5 w-3.5 text-brand-300" />
             {author.location}
           </span>
+          {author.socials.length > 0 ? (
+            <div className="absolute right-4 top-4 z-[2] flex gap-2 sm:right-6 sm:top-6">
+              {author.socials.map((social) => (
+                <a
+                  key={social.href}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${author.name} on ${social.label} (opens in a new tab)`}
+                  title={`${author.name} on ${social.label}`}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/30 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md transition-colors duration-300 hover:border-white hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <SocialIcon label={social.label} className="h-3.5 w-3.5" />
+                  {social.label}
+                </a>
+              ))}
+            </div>
+          ) : null}
         </div>
 
         {/* Details */}
@@ -156,7 +180,10 @@ export function AuthorCard({
                 siteConfig.name
               )}
             </p>
-            <span className="inline-flex shrink-0 items-center gap-3 text-sm font-medium text-foreground">
+            <span
+              aria-hidden="true"
+              className="inline-flex shrink-0 items-center gap-3 text-sm font-medium text-foreground"
+            >
               <span className="hidden sm:inline">View profile</span>
               <span
                 aria-hidden="true"
@@ -167,7 +194,7 @@ export function AuthorCard({
             </span>
           </div>
         </div>
-      </Link>
+      </article>
     </Reveal>
   );
 }

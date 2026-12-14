@@ -74,7 +74,7 @@ export const authors: AuthorProfile[] = [
       { value: "End-to-end", label: "Design to deploy" },
       { value: "Worldwide", label: "Clients served" },
     ],
-    socials: [],
+    socials: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/zivojinsreckovic/" }],
   },
   {
     slug: "mihailo-dencev",
@@ -110,7 +110,7 @@ export const authors: AuthorProfile[] = [
       { value: "Fintech", label: "Sector expertise" },
       { value: "GEO", label: "Next-gen search" },
     ],
-    socials: [],
+    socials: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/mihailo-den%C4%8Dev-1034a7386/" }],
   },
 ];
 
@@ -119,3 +119,8 @@ export function getAuthor(slug: string): AuthorProfile | undefined {
 }
 
 export const authorSlugs = authors.map((a) => a.slug);
+
+/** Schema.org `sameAs` for an author's Person node (their social profiles). */
+export function authorSameAs(author: AuthorProfile): string[] | undefined {
+  return author.socials.length ? author.socials.map((s) => s.href) : undefined;
+}
