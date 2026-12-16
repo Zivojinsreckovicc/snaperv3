@@ -1,5 +1,5 @@
 import { brandFilm, primaryNav, services, siteConfig } from "@/lib/site";
-import { projects } from "@/lib/projects";
+import { projects, type Project } from "@/lib/projects";
 import { pricingTiers } from "@/lib/pricing";
 import { authorSameAs, type AuthorProfile } from "@/lib/authors";
 import type { SearchServicePage } from "@/lib/search-services";
@@ -339,8 +339,8 @@ export function buildHomeJsonLd() {
 
 /**
  * Builds the JSON-LD graph for the /work page: a CollectionPage tied to the
- * site's Organization, a BreadcrumbList, and an ItemList of the portfolio
- * projects as CreativeWork nodes. Reuses the Organization @id for a connected
+ * site's Organization, a BreadcrumbList, and an ItemList whose entries point
+ * at each project's case study. Reuses the Organization @id for a connected
  * graph.
  */
 export function buildWorkJsonLd() {
@@ -354,11 +354,13 @@ export function buildWorkJsonLd() {
         "@type": "CollectionPage",
         "@id": `${workUrl}/#webpage`,
         url: workUrl,
-        name: `Work & Case Studies | ${siteConfig.name}`,
+        name: `Web Design, App & Automation Case Studies | ${siteConfig.name}`,
         description:
-          "Selected websites and AI automation systems designed and built by Snaper Digital, with the measurable results they delivered.",
+          "Websites, mobile apps and automation systems designed and built by Snaper Digital for hospitality, fintech, real estate and sports clients.",
         isPartOf: { "@id": `${siteConfig.url}/#website` },
         about: { "@id": orgId },
+        mainEntity: { "@id": `${workUrl}/#projects` },
+        breadcrumb: { "@id": `${workUrl}/#breadcrumb` },
         inLanguage: "en",
       },
       {
@@ -372,23 +374,108 @@ export function buildWorkJsonLd() {
       {
         "@type": "ItemList",
         "@id": `${workUrl}/#projects`,
-        name: "Selected work",
-        itemListOrder: "https://schema.org/ItemListOrderDescending",
+        name: "Case studies",
         numberOfItems: projects.length,
         itemListElement: projects.map((p, i) => ({
           "@type": "ListItem",
           position: i + 1,
-          item: {
-            "@type": "CreativeWork",
-            name: p.title,
-            url: `https://${p.url}`,
-            image: `${siteConfig.url}${p.src}`,
-            about: p.category,
-            creator: { "@id": orgId },
-            dateCreated: String(p.year),
-          },
+          url: `${workUrl}/${p.slug}`,
+          name: p.headline,
         })),
       },
+    ],
+  };
+}
+
+/**
+ * Builds the JSON-LD graph for a /work/[slug] case study: the WebPage, its
+ * BreadcrumbList, the client website as a CreativeWork created by the
+ * Organization, and, when the project ships one, the MobileApplication.
+ */
+export function buildCaseStudyJsonLd(project: Project) {
+  const orgId = `${siteConfig.url}/#organization`;
+  const url = `${siteConfig.url}/work/${project.slug}`;
+  const workId = `${url}/#work`;
+  const image = `${siteConfig.url}${project.cover.src}`;
+  const languageCodes: Record<string, string> = {
+    English: "en",
+    Serbian: "sr",
+    Slovenian: "sl",
+    Italian: "it",
+  };
+  const inLanguage = project.languages
+    .map((l) => languageCodes[l])
+    .filter(Boolean);
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}/#webpage`,
+        url,
+        name: project.seo.metaTitle,
+        description: project.seo.metaDescription,
+        isPartOf: { "@id": `${siteConfig.url}/#website` },
+        breadcrumb: { "@id": `${url}/#breadcrumb` },
+        mainEntity: { "@id": workId },
+        primaryImageOfPage: { "@type": "ImageObject", url: image },
+        publisher: { "@id": orgId },
+        keywords: project.seo.keywords.join(", "),
+        inLanguage: "en",
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}/#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.url },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Work",
+            item: `${siteConfig.url}/work`,
+          },
+          { "@type": "ListItem", position: 3, name: project.title, item: url },
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": workId,
+        name: project.title,
+        url: `https://${project.url}`,
+        description: project.intro,
+        image: [
+          image,
+          ...project.gallery.map((g) => `${siteConfig.url}${g.src}`),
+        ],
+        creator: { "@id": orgId },
+        dateCreated: String(project.year),
+        genre: project.industry,
+        keywords: project.seo.keywords.join(", "),
+        ...(inLanguage.length ? { inLanguage } : {}),
+        ...(project.award ? { award: project.award.name } : {}),
+      },
+      ...(project.app
+        ? [
+            {
+              "@type": "MobileApplication",
+              "@id": `${url}/#app`,
+              name: project.app.name,
+              operatingSystem: project.app.platform,
+              applicationCategory: project.app.schemaCategory,
+              description: project.app.summary,
+              url: project.app.storeUrl,
+              image: `${siteConfig.url}${project.app.icon.src}`,
+              screenshot: project.app.screens.map(
+                (s) => `${siteConfig.url}${s.src}`,
+              ),
+              creator: { "@id": orgId },
+              ...(project.app.free
+                ? { offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" } }
+                : {}),
+            },
+          ]
+        : []),
     ],
   };
 }

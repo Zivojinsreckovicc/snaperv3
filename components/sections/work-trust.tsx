@@ -1,192 +1,120 @@
-"use client";
-
-import { motion } from "motion/react";
-import {
-  revealVariants,
-  useScrollReveal,
-} from "@/components/motion/use-scroll-reveal";
-import { Quotes, SealCheck } from "@phosphor-icons/react";
-import { Container, Heading } from "@/components/ui";
+import Link from "next/link";
+import { ArrowUpRight, GoogleLogo } from "@phosphor-icons/react/ssr";
+import { Container } from "@/components/ui";
+import { PanelLabel, StrokeLast } from "@/components/ui/display-type";
 import { Rating } from "@/components/ui/rating";
+import { AwwwardsMark } from "@/components/ui/awwwards-mark";
 import { Reveal } from "@/components/motion/reveal";
-import { CountUp } from "@/components/motion/count-up";
+import { projectPath, projects } from "@/lib/projects";
+import { reviews } from "@/lib/site";
 
-const EASE = [0.16, 1, 0.3, 1] as const;
+const awarded = projects.find((p) => p.award);
 
-// Rating distribution — placeholder figures; replace with real review data
-// before launch.
-const distribution = [
-  { stars: 5, pct: 92 },
-  { stars: 4, pct: 7 },
-  { stars: 3, pct: 1 },
-  { stars: 2, pct: 0 },
-  { stars: 1, pct: 0 },
-];
-
-const platforms = [
-  { name: "Google", value: 5.0 },
-  { name: "Clutch", value: 4.9 },
-  { name: "Upwork", value: 5.0 },
-];
-
-// Featured, longer-form testimonials with explicit star ratings. Placeholder
-// quotes — swap for real, approved client quotes before launch.
-const featured = [
-  {
-    quote:
-      "They rebuilt our website and qualified leads nearly doubled in two months. The site finally works the way our sales team needs it to.",
-    name: "Marko Jovanovic",
-    initials: "MJ",
-    rating: 5,
-  },
-  {
-    quote:
-      "Clear communication, fast delivery, and a site that finally looks premium. Exactly the kind of partner we were looking for.",
-    name: "Daniel Roth",
-    initials: "DR",
-    rating: 5,
-  },
-  {
-    quote:
-      "Our conversion rate jumped the week we launched. The new pages are sharp, fast, and built around what actually drives sales.",
-    name: "Sofia Markovic",
-    initials: "SM",
-    rating: 5,
-  },
-];
-
-function DistributionBar({
-  stars,
-  pct,
-  delay,
-}: {
-  stars: number;
-  pct: number;
-  delay: number;
-}) {
-  const reveal = useScrollReveal<HTMLDivElement>(0.6);
-  return (
-    <div className="flex items-center gap-3">
-      <span className="w-3 text-right text-xs font-medium text-muted-foreground">
-        {stars}
-      </span>
-      <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted">
-        <motion.div
-          {...reveal}
-          variants={revealVariants(
-            { width: 0 },
-            { width: `${pct}%` },
-            { duration: 0.9, delay, ease: EASE }
-          )}
-          className="h-full rounded-full [background-image:linear-gradient(90deg,var(--color-brand-violet),var(--color-brand-blue))]"
-        />
-      </div>
-      <span className="w-9 text-right text-xs tabular-nums text-muted-foreground">
-        {pct}%
-      </span>
-    </div>
-  );
-}
-
+/**
+ * Third-party proof for the portfolio: the Google rating and the Awwwards
+ * nomination. Only verified figures; no aggregated or invented scores.
+ */
 export function WorkTrust() {
   return (
-    <section className="relative w-full overflow-hidden bg-background py-20 sm:py-24 lg:py-28">
+    <section
+      aria-labelledby="trust-heading"
+      className="relative w-full overflow-hidden bg-background py-20 sm:py-24 lg:py-28"
+    >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-radial-glow opacity-60"
       />
       <Container className="relative">
-        <Reveal className="max-w-2xl">
-          <Heading as={2} size="lg">
-            Rated for results, not just looks.
-          </Heading>
-          <p className="mt-4 text-pretty text-base leading-relaxed text-muted-foreground">
-            Founders rate the work on one thing: whether it moved their business.
-            Here&apos;s how that adds up.
-          </p>
+        <Reveal className="max-w-3xl">
+          <PanelLabel>Recognition</PanelLabel>
+          <h2
+            id="trust-heading"
+            className="mt-5 text-balance font-display text-[clamp(2.1rem,4.6vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-foreground"
+          >
+            <StrokeLast text="Rated by clients, judged by designers." />
+          </h2>
         </Reveal>
 
-        {/* Score + distribution + platforms */}
-        <div className="mt-12 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-          {/* Aggregate score card */}
-          <Reveal>
-            <div className="ring-gradient flex h-full flex-col justify-center rounded-card p-8 text-center shadow-soft">
-              <div className="font-display text-6xl font-semibold tracking-tight text-foreground">
-                <CountUp to={4.9} decimals={1} />
+        <div className="mt-12 grid gap-5 border-t border-border-strong pt-10 md:grid-cols-2">
+          {/* Google rating */}
+          <Reveal className="h-full">
+            <div className="ring-gradient flex h-full flex-col rounded-card p-8 shadow-soft sm:p-10">
+              <div className="flex items-center gap-3 text-sm font-medium text-muted-foreground">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-muted/60 text-foreground">
+                  <GoogleLogo weight="bold" aria-hidden="true" className="h-5 w-5" />
+                </span>
+                {reviews.platform} reviews
               </div>
-              <div className="mt-3 flex justify-center">
-                <Rating value={4.9} size={22} />
-              </div>
-              <p className="mt-3 text-sm text-muted-foreground">
-                Average rating across{" "}
-                <span className="font-medium text-foreground">30+ projects</span>
-              </p>
-            </div>
-          </Reveal>
-
-          {/* Distribution + platform badges */}
-          <Reveal delay={0.1}>
-            <div className="flex h-full flex-col justify-between gap-7 rounded-card border border-border bg-card p-8 shadow-soft">
-              <div className="space-y-2.5">
-                {distribution.map((d, i) => (
-                  <DistributionBar
-                    key={d.stars}
-                    stars={d.stars}
-                    pct={d.pct}
-                    delay={i * 0.08}
-                  />
-                ))}
-              </div>
-
-              <div className="grid grid-cols-3 gap-3 border-t border-border pt-6">
-                {platforms.map((p) => (
-                  <div key={p.name} className="text-center">
-                    <div className="flex items-center justify-center gap-1.5">
-                      <span className="text-sm font-semibold text-foreground">
-                        {p.value.toFixed(1)}
-                      </span>
-                      <Rating value={p.value} size={12} />
-                    </div>
-                    <p className="mt-1 text-xs text-muted-foreground">{p.name}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </Reveal>
-        </div>
-
-        {/* Featured testimonials with ratings */}
-        <div className="mt-6 grid gap-6 md:grid-cols-3">
-          {featured.map((t, i) => (
-            <Reveal key={t.name} delay={0.05 * i}>
-              <figure className="relative flex h-full flex-col rounded-card border border-border bg-card p-7 shadow-soft transition-transform duration-300 hover:-translate-y-1">
-                <Quotes
-                  weight="fill"
-                  aria-hidden="true"
-                  className="h-7 w-7 text-accent/30"
+              <div className="mt-8 flex items-end gap-4">
+                <span className="font-display text-7xl font-semibold leading-none tracking-[-0.04em] text-foreground sm:text-8xl">
+                  {reviews.rating.toFixed(1)}
+                </span>
+                <Rating
+                  value={reviews.rating}
+                  size={22}
+                  className="mb-2"
+                  label={`Rated ${reviews.rating} out of 5 on ${reviews.platform}`}
                 />
-                <Rating value={t.rating} size={15} className="mt-4" />
-                <blockquote className="mt-4 flex-1 text-pretty text-[0.95rem] leading-relaxed text-foreground">
-                  {t.quote}
-                </blockquote>
-                <figcaption className="mt-6 flex items-center gap-3 border-t border-border pt-5">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-accent/20 bg-accent/10 font-display text-sm font-semibold text-accent">
-                    {t.initials}
+              </div>
+              <p className="mt-5 max-w-sm flex-1 text-pretty text-base leading-relaxed text-muted-foreground">
+                Every review clients have left us on {reviews.platform} is five
+                stars.
+              </p>
+              {reviews.profileUrl ? (
+                <a
+                  href={reviews.profileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-foreground underline-offset-4 hover:underline"
+                >
+                  Read our reviews on {reviews.platform}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                  <ArrowUpRight weight="bold" aria-hidden="true" className="h-4 w-4" />
+                </a>
+              ) : null}
+            </div>
+          </Reveal>
+
+          {/* Awwwards nomination */}
+          {awarded?.award ? (
+            <Reveal delay={0.08} className="h-full">
+              <div className="flex h-full flex-col rounded-card border border-border bg-card p-8 shadow-soft sm:p-10">
+                <div className="flex items-center gap-3 text-sm font-medium text-muted-foreground">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-foreground text-background">
+                    <AwwwardsMark className="h-auto w-5" />
                   </span>
-                  <span className="min-w-0">
-                    <span className="flex items-center gap-1.5 text-sm font-medium text-foreground">
-                      {t.name}
-                      <SealCheck
-                        weight="fill"
-                        aria-label="Verified client"
-                        className="h-3.5 w-3.5 text-accent"
-                      />
-                    </span>
-                  </span>
-                </figcaption>
-              </figure>
+                  Awwwards
+                </div>
+                <p className="mt-8 font-display text-4xl font-semibold leading-[1.02] tracking-[-0.035em] text-foreground sm:text-5xl">
+                  Nominee
+                </p>
+                <p className="mt-5 max-w-sm flex-1 text-pretty text-base leading-relaxed text-muted-foreground">
+                  Our website for {awarded.title} is an Awwwards nominee.
+                  Awwwards recognises web design and development, judged by an
+                  international jury.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium">
+                  <Link
+                    href={projectPath(awarded.slug)}
+                    className="inline-flex items-center gap-2 text-foreground underline-offset-4 hover:underline"
+                  >
+                    {awarded.title} case study
+                    <ArrowUpRight weight="bold" aria-hidden="true" className="h-4 w-4" />
+                  </Link>
+                  <a
+                    href={awarded.award.href}
+                    target="_blank"
+                    rel="noopener"
+                    className="inline-flex items-center gap-2 text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+                  >
+                    See the nomination
+                    <span className="sr-only"> on Awwwards (opens in a new tab)</span>
+                    <ArrowUpRight weight="bold" aria-hidden="true" className="h-4 w-4" />
+                  </a>
+                </div>
+              </div>
             </Reveal>
-          ))}
+          ) : null}
         </div>
       </Container>
     </section>

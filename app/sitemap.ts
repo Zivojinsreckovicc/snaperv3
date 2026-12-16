@@ -3,6 +3,7 @@ import { client } from "@/sanity/lib/client";
 import { POSTS_SITEMAP_QUERY } from "@/sanity/lib/queries";
 import { serviceSlugs } from "@/lib/services-data";
 import { authorSlugs } from "@/lib/authors";
+import { projects } from "@/lib/projects";
 import { searchServicePages } from "@/lib/search-services";
 import { siteConfig } from "@/lib/site";
 import { languageAlternates } from "@/lib/seo";
@@ -38,6 +39,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
   });
 
+  // Case studies, with their screenshots listed for image search.
+  const caseStudies: MetadataRoute.Sitemap = projects.map((p) => ({
+    url: `${base}/work/${p.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly",
+    priority: 0.7,
+    images: [
+      p.cover.src,
+      ...p.gallery.map((g) => g.src),
+      p.mobile.src,
+      ...(p.app ? p.app.screens.map((s) => s.src) : []),
+    ].map((src) => `${base}${src}`),
+  }));
+
   let posts: MetadataRoute.Sitemap = [];
   try {
     const data = await client
@@ -54,5 +69,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     posts = [];
   }
 
-  return [...staticRoutes, ...posts];
+  return [...staticRoutes, ...caseStudies, ...posts];
 }

@@ -75,6 +75,17 @@ export const primaryNav: NavItem[] = [
   },
 ];
 
+/**
+ * Public review profile. Only verified figures belong here: every Google
+ * review is five stars. Set `profileUrl` to the Google Business Profile
+ * reviews link to make the rating clickable.
+ */
+export const reviews = {
+  platform: "Google",
+  rating: 5,
+  profileUrl: null as string | null,
+} as const;
+
 // Single locked label for the "contact" CTA intent. Reused in the nav,
 // hero, sections and footer so the page never ships duplicate CTA intent.
 export const contactCta = { label: "Start a project", href: "/contact" };

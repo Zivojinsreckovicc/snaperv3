@@ -1,148 +1,127 @@
-"use client";
-
-import { useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import { CaretRight } from "@phosphor-icons/react/ssr";
 import { Enter } from "@/components/motion/enter";
-import { CaretRight, Sparkle } from "@phosphor-icons/react";
-import { Container, GradientText, Heading, Lead } from "@/components/ui";
-import { Rating } from "@/components/ui/rating";
-import { CountUp } from "@/components/motion/count-up";
-import { useIsDesktop } from "@/components/hooks/use-is-desktop";
+import { Container } from "@/components/ui";
+import { PanelLabel } from "@/components/ui/display-type";
+import { CtaLink } from "@/components/ui/cta-link";
+import { projects } from "@/lib/projects";
+import { contactCta } from "@/lib/site";
 
-type Stat = {
-  to: number;
-  prefix?: string;
-  suffix?: string;
-  decimals?: number;
-  label: string;
-};
-
-const stats: Stat[] = [
-  { to: 40, suffix: "+", label: "Projects shipped" },
-  { to: 4.9, decimals: 1, label: "Average client rating" },
-  { to: 98, suffix: "%", label: "Would work with us again" },
-  { to: 12, suffix: "+", label: "Industries served" },
-];
+const years = projects.map((p) => p.year);
+const yearRange =
+  Math.min(...years) === Math.max(...years)
+    ? String(Math.max(...years))
+    : `${Math.min(...years)}–${Math.max(...years)}`;
 
 export function WorkHero() {
-  const ref = useRef<HTMLDivElement>(null);
-  const isDesktop = useIsDesktop();
-
-  // Pointer-following spotlight — desktop only, pure CSS-var writes (no React
-  // re-render per frame), so it stays cheap and never ships to touch devices.
-  function handlePointer(e: React.PointerEvent<HTMLDivElement>) {
-    if (!isDesktop) return;
-    const el = ref.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    el.style.setProperty("--my", `${e.clientY - r.top}px`);
-  }
+  // Two identical halves so the -50% marquee keyframe loops seamlessly.
+  const strip = [...projects, ...projects];
 
   return (
-    <section
-      ref={ref}
-      onPointerMove={handlePointer}
-      className="relative overflow-hidden bg-grid pb-16 pt-32 sm:pb-20 sm:pt-40 lg:pb-24"
-    >
-      {/* Base ambient glow */}
+    <section className="relative overflow-x-clip bg-background pt-28 sm:pt-32">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[65vh] bg-radial-glow"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[70vh] bg-radial-glow opacity-80"
       />
-      {/* Cursor spotlight (desktop) */}
-      {isDesktop ? (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-70 transition-opacity"
-          style={{
-            background:
-              "radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), color-mix(in oklab, var(--color-accent) 22%, transparent), transparent 65%)",
-          }}
-        />
-      ) : null}
 
       <Container className="relative">
-        {/* Breadcrumb */}
         <Enter
           as="nav"
           aria-label="Breadcrumb"
           y={12}
           duration={0.6}
-          className="mb-8 flex items-center gap-1.5 text-sm text-muted-foreground"
+          className="flex items-center gap-1.5 text-sm text-muted-foreground"
         >
           <Link href="/" className="transition-colors hover:text-foreground">
             Home
           </Link>
           <CaretRight weight="bold" className="h-3.5 w-3.5 opacity-60" />
-          <span className="text-foreground">Work</span>
+          <span className="text-foreground" aria-current="page">
+            Work
+          </span>
         </Enter>
 
-        <div className="max-w-3xl">
-          {/* Trust chip */}
-          <Enter
-            y={12}
-            duration={0.6}
-            delay={0.05}
-            className="inline-flex items-center gap-2.5 rounded-pill border border-border/70 bg-card/60 py-1.5 pl-3 pr-4 text-sm backdrop-blur-sm"
-          >
-            <Sparkle weight="fill" className="h-4 w-4 text-accent" />
-            <Rating value={4.9} size={14} />
-            <span className="text-muted-foreground">
-              Rated 4.9/5 by 30+ clients
-            </span>
+        <div className="pt-14 lg:pt-16">
+          <Enter y={12} duration={0.6} delay={0.05}>
+            <PanelLabel>Selected work, {yearRange}</PanelLabel>
           </Enter>
 
-          <Enter
-            y={18}
-            duration={0.8}
-            delay={0.12}
-          >
-            <p className="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-accent">
-              Work that doesn&apos;t just look good. It performs.
+          <h1 className="mt-6 font-display text-[clamp(2.5rem,min(8vw,12.5vh),7.25rem)] font-semibold uppercase leading-[0.95] tracking-[-0.055em] text-foreground">
+            <Enter as="span" y={44} duration={1} delay={0.1} className="block">
+              Web Design,
+            </Enter>{" "}
+            <Enter
+              as="span"
+              y={44}
+              duration={1}
+              delay={0.18}
+              className="block text-stroke"
+            >
+              Apps &amp; Automation
+            </Enter>{" "}
+            <Enter
+              as="span"
+              y={44}
+              duration={1}
+              delay={0.26}
+              className="block text-accent"
+            >
+              Case Studies
+            </Enter>
+          </h1>
+        </div>
+
+        <div className="mt-10 grid gap-10 border-t border-border-strong pt-7 lg:mt-12 lg:grid-cols-12 lg:gap-8">
+          <Enter y={16} duration={0.8} delay={0.34} className="lg:col-span-6">
+            <p className="max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground lg:text-xl">
+              Websites, mobile apps and automation systems we&apos;ve designed,
+              built and shipped for cafés, fintech companies, real estate
+              agencies, a football club and more. Open any project for the full
+              case study.
             </p>
-            <Heading as={1} size="display" className="mt-4">
-              Web Design &amp; AI Automation{" "}
-              <GradientText>Case Studies</GradientText>
-            </Heading>
           </Enter>
 
           <Enter
             y={16}
             duration={0.8}
-            delay={0.22}
+            delay={0.42}
+            className="flex flex-wrap items-center gap-3 self-start lg:col-span-6 lg:justify-end"
           >
-            <Lead className="mt-6">
-              A selection of websites and systems we&apos;ve designed, built and
-              shipped. Each one is engineered around a single goal: real,
-              measurable results for the business behind it.
-            </Lead>
+            <CtaLink href={contactCta.href} size="lg">
+              {contactCta.label}
+            </CtaLink>
+            <CtaLink href="/pricing" variant="outline" size="lg">
+              See pricing
+            </CtaLink>
           </Enter>
         </div>
+      </Container>
 
-        {/* Animated stat strip */}
-        <Enter
-          as="dl"
-          y={20}
-          duration={0.8}
-          delay={0.32}
-          className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-card border border-border bg-border lg:grid-cols-4"
+      {/* Screenshot strip: decorative preview of the gallery below. */}
+      <div
+        aria-hidden="true"
+        className="group relative mt-16 overflow-hidden pb-4 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] sm:mt-20"
+      >
+        <div
+          className="flex w-max animate-marquee group-hover:[animation-play-state:paused] motion-reduce:animate-none"
+          style={{ animationDuration: "70s" }}
         >
-          {stats.map((s) => (
-            <div key={s.label} className="bg-card p-5 sm:p-6">
-              <dd className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-                <CountUp
-                  to={s.to}
-                  prefix={s.prefix}
-                  suffix={s.suffix}
-                  decimals={s.decimals}
+          {strip.map((p, i) => (
+            <div key={`${p.slug}-${i}`} className="shrink-0 px-2.5 sm:px-3">
+              <div className="relative aspect-[16/10] w-[16rem] overflow-hidden rounded-xl border border-border-strong/70 bg-card shadow-soft sm:w-[22rem]">
+                <Image
+                  src={p.cover.src}
+                  alt=""
+                  fill
+                  sizes="(min-width: 640px) 352px, 256px"
+                  className="object-cover object-top"
                 />
-              </dd>
-              <dt className="mt-1.5 text-sm text-muted-foreground">{s.label}</dt>
+              </div>
             </div>
           ))}
-        </Enter>
-      </Container>
+        </div>
+      </div>
     </section>
   );
 }

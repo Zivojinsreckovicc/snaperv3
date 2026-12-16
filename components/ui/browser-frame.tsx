@@ -34,7 +34,7 @@ export function BrowserFrame({
     // Outer shell
     <div
       className={cn(
-        "rounded-[1.75rem] border border-border-strong/70 bg-muted/60 p-2 shadow-glow backdrop-blur-sm",
+        "rounded-[1.75rem] border border-border-strong/70 bg-muted/60 p-2 backdrop-blur-sm",
         className
       )}
     >
