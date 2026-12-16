@@ -137,22 +137,65 @@ export const projects: Project[] = [
     location: "Obrenovac, Serbia",
     year: 2026,
     languages: ["Serbian"],
-    services: ["Web Design", "Web Development", "3D & Motion"],
+    services: ["Web Design", "Web Development", "3D & Motion", "Mobile App"],
     stack: ["Next.js", "Three.js"],
     serviceLinks: [services.web],
     ...shots("kvart-cafe", "kvart-cafe-obrenovac-website", "Kvart Cafe"),
     blurb:
-      "A 3D, scroll-driven website for a neighbourhood café in Obrenovac, nominated on Awwwards.",
+      "A 3D, scroll-driven website for a neighbourhood café in Obrenovac, nominated on Awwwards, plus the café's iOS app.",
     highlight: "Awwwards nominee",
     award: {
       name: "Awwwards Nominee",
       href: "https://www.awwwards.com/sites/kvart-cafe",
     },
     featured: true,
+    app: {
+      name: "Kvart Cafe",
+      platform: "iOS",
+      schemaCategory: "LifestyleApplication",
+      free: true,
+      storeUrl: "https://apps.apple.com/rs/app/kvart-cafe/id6829249856",
+      storeLabel: "View on the App Store",
+      icon: {
+        src: "/imgs/work/kvart-cafe/kvart-cafe-app-icon.webp",
+        alt: "Kvart Cafe app icon",
+      },
+      screens: [
+        {
+          src: "/imgs/work/kvart-cafe/kvart-cafe-app-home.webp",
+          alt: "Kvart Cafe app home screen with the points card, weekly challenges and shortcuts",
+        },
+        {
+          src: "/imgs/work/kvart-cafe/kvart-cafe-app-my-qr.webp",
+          alt: "Kvart Cafe app personal QR code for collecting points at the till",
+        },
+        {
+          src: "/imgs/work/kvart-cafe/kvart-cafe-app-menu.webp",
+          alt: "Kvart Cafe app menu with coffee drinks and prices",
+        },
+        {
+          src: "/imgs/work/kvart-cafe/kvart-cafe-app-reservations.webp",
+          alt: "Kvart Cafe app table booking by day, time and number of guests",
+        },
+        {
+          src: "/imgs/work/kvart-cafe/kvart-cafe-app-games.webp",
+          alt: "Kvart Cafe app games screen with three coffee games",
+        },
+      ],
+      summary:
+        "The café's own app: points for every visit, the full menu, table bookings and games while you wait for friends. No ads, no tracking.",
+      features: [
+        "Points for every visit, with a QR code that changes daily",
+        "Levels from Newcomer to Neighbourhood Legend, with rewards at the till",
+        "Full menu with prices, always up to date",
+        "Table bookings for yourself or the whole group",
+        "Coffee games, weekly challenges and café news",
+      ],
+    },
     seo: {
       metaTitle: "Kvart Cafe: Awwwards-Nominated Café Website | Snaper Digital",
       metaDescription:
-        "How Snaper Digital designed and built the Kvart Cafe website in Obrenovac: a 3D, scroll-driven café site with a readable menu, nominated on Awwwards.",
+        "How Snaper Digital built Kvart Cafe's website and iOS app in Obrenovac: a 3D, scroll-driven café site nominated on Awwwards, plus a points and booking app.",
       keywords: [
         "café website design",
         "coffee shop website",
@@ -162,11 +205,13 @@ export const projects: Project[] = [
         "hospitality web design",
         "restaurant website Serbia",
         "Next.js website",
+        "café loyalty app",
+        "coffee shop app",
       ],
     },
-    headline: "Kvart Cafe: an Awwwards-nominated café website",
+    headline: "Kvart Cafe: an Awwwards-nominated café website and app",
     intro:
-      "Kvart is a neighbourhood café in Obrenovac. We designed and built a website that feels like the place: warm, a little playful, and built around a 3D coffee cup that moves as you scroll. The site is an Awwwards nominee.",
+      "Kvart is a neighbourhood café in Obrenovac. We designed and built a website that feels like the place: warm, a little playful, and built around a 3D coffee cup that moves as you scroll. The site is an Awwwards nominee, and we also built the café's iOS app for points, the menu, table bookings and games.",
     brief: [
       "Kvart doesn't compete on price or a long menu. It sells a feeling: the regulars, the first espresso of the day, the table where everyone knows each other. A café template with a photo slider and a PDF menu would have flattened all of that.",
       "The goal was a site people remember and share that still answers the practical questions fast: what's on the menu, what it costs and how to get there.",
@@ -884,3 +929,50 @@ export function relatedProjects(slug: string, count = 3): Project[] {
 
 /** Canonical path of a case study. */
 export const projectPath = (slug: string) => `/work/${slug}`;
+
+/* ------------------------------------------------------------------ */
+/* Currently building                                                  */
+/* ------------------------------------------------------------------ */
+
+/**
+ * A site we're building right now. Shown on /work with a link to the
+ * preview. It gets a full case study (and moves into `projects`) at launch.
+ */
+export type BuildingProject = {
+  title: string;
+  previewUrl: string;
+  industry: string;
+  location: string;
+  year: number;
+  services: string[];
+  blurb: string;
+  /** Panel colour behind the phone screenshot. */
+  tone: string;
+  /** Colour along the top edge of the mobile capture. */
+  statusBar: string;
+  cover: ProjectImage;
+  mobile: ProjectImage;
+};
+
+export const currentlyBuilding: BuildingProject[] = [
+  {
+    title: "Dejan Bugarski",
+    previewUrl: "https://dekibugarski-sajt.vercel.app",
+    industry: "Law office",
+    location: "Novi Sad, Serbia",
+    year: 2026,
+    services: ["Web Design", "Web Development"],
+    blurb:
+      "A website for a criminal and commercial law practice in Novi Sad, staged like a museum exhibition, with marble exhibits, numbered rooms and captions, in Serbian and English.",
+    tone: "#efe6d8",
+    statusBar: "#1a0205",
+    cover: {
+      src: "/imgs/work/dejan-bugarski/dejan-bugarski-law-office-website-homepage.webp",
+      alt: "Dejan Bugarski law office website homepage, in progress, by Snaper Digital",
+    },
+    mobile: {
+      src: "/imgs/work/dejan-bugarski/dejan-bugarski-law-office-website-mobile.webp",
+      alt: "Dejan Bugarski law office website on a mobile phone",
+    },
+  },
+];

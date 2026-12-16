@@ -7,11 +7,17 @@ import { Container } from "@/components/ui";
 import { PanelLabel, StrokeLast } from "@/components/ui/display-type";
 import { Reveal } from "@/components/motion/reveal";
 import { CtaStrip } from "@/components/sections/cta-strip";
+import { BuildingShowcase } from "@/components/sections/building-showcase";
 import {
   ProjectCard,
   type ProjectCardVariant,
 } from "@/components/sections/project-card";
-import { projects, projectCategories, type Project } from "@/lib/projects";
+import {
+  currentlyBuilding,
+  projects,
+  projectCategories,
+  type Project,
+} from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -204,6 +210,15 @@ export function WorkGallery() {
             ))}
           </AnimatePresence>
         </motion.ul>
+
+        {/* Sites in progress sit outside the filters, so only under "All". */}
+        {active === "All" && currentlyBuilding.length ? (
+          <div className="mt-24 space-y-24 lg:mt-32">
+            {currentlyBuilding.map((p) => (
+              <BuildingShowcase key={p.previewUrl} project={p} />
+            ))}
+          </div>
+        ) : null}
 
         <CtaStrip
           title="Your website could be next."
